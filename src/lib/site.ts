@@ -13,8 +13,8 @@ export const products = [
 ];
 
 export const aboutLinks = [
-  ["Qui sommes-nous", "qui-sommes-nous"], ["Pourquoi nous choisir", "pourquoi-nous-choisir"], ["Nos valeurs", "nos-valeurs"],
-  ["Nos chiffres clés", "nos-chiffres-cles"], ["Notre équipe", "notre-equipe"], ["FAQ", "faq"], ["Témoignages", "temoignages"],
+  ["Qui sommes-nous", "qui"], ["Pourquoi nous choisir", "why"], ["Nos valeurs", "valeurs"],
+  ["Nos chiffres clés", "realisation"], ["FAQ", "faq"], ["Témoignages", "temoignages"],
 ] as const;
 
 /** Compteurs : laisser value à null tant que la donnée n'est pas fournie (la zone est alors masquée). */
