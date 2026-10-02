@@ -6,7 +6,7 @@ export function useInView<T extends Element>() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.15 });
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.15 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -22,7 +22,7 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
-export function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
+export function Counter({ value, suffix = "" }: { value: number; suffix?: string | undefined }) {
   const { ref, inView } = useInView<HTMLSpanElement>();
   const [n, setN] = useState(0);
   useEffect(() => {

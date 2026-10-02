@@ -51,7 +51,7 @@ export function SiteHeader() {
                   <ul className="min-w-64 rounded-xl border bg-card p-2 shadow-soft">
                     {item.children.map((c) => (
                       <li key={c.label}>
-                        <Link to={c.to} params={c.params as never} hash={c.hash} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-accent hover:text-accent-foreground">
+                        <Link to={c.to} params={c.params as never} {...(c.hash ? { hash: c.hash } : {})} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-accent hover:text-accent-foreground">
                           {c.label}
                         </Link>
                       </li>
@@ -78,7 +78,7 @@ export function SiteHeader() {
                 {item.children && (
                   <ul className="mt-2 space-y-1 pl-3">
                     {item.children.map((c) => (
-                      <li key={c.label}><Link to={c.to} params={c.params as never} hash={c.hash} className="block py-1 text-sm text-muted-foreground">{c.label}</Link></li>
+                      <li key={c.label}><Link to={c.to} params={c.params as never} {...(c.hash ? { hash: c.hash } : {})} className="block py-1 text-sm text-muted-foreground">{c.label}</Link></li>
                     ))}
                   </ul>
                 )}

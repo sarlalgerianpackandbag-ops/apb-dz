@@ -15,7 +15,7 @@ export function SiteFooter() {
     { href: contact.linkedin, label: "LinkedIn", Icon: Linkedin },
     { href: contact.whatsapp, label: "WhatsApp", Icon: MessageCircle },
     { href: `mailto:${contact.email}`, label: "Email", Icon: Mail },
-    { href: `tel:${contact.phones[0].replace(/\s/g, "")}`, label: "Téléphone", Icon: Phone },
+    { href: `tel:${contact.phones[0]!.replace(/\s/g, "")}`, label: "Téléphone", Icon: Phone },
   ];
   return (
     <footer className="bg-ink text-ink-foreground">

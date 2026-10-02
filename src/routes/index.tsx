@@ -96,7 +96,7 @@ function Index() {
           <SectionHead eyebrow="Services" title="Nos services" sub="Découvrez une nouvelle expérience de service exceptionnel, conçue sur mesure pour vous" />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {services.map((s, i) => {
-              const Icon = serviceIcons[i];
+              const Icon = serviceIcons[i]!;
               return (
                 <Reveal key={s.slug} delay={(i % 2) * 100} className="flex flex-col rounded-xl bg-card p-8 shadow-soft">
                   <div className="flex items-center gap-4">
