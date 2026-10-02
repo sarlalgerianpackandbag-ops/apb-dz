@@ -1,8 +1,8 @@
 export const services = [
-  { slug: "production-emballage", title: "Production d'emballage", text: "Algerian Pack and Bag (APB) est une entreprise algérienne de premier plan dans la production de sacs tissés en polypropylène. Avec une capacité de production annuelle de 12 millions de sacs, nous sommes des experts reconnus dans le domaine de l'emballage depuis plus de 15 ans." },
+  { slug: "production-demballage", title: "Production d'emballage", text: "Algerian Pack and Bag (APB) est une entreprise algérienne de premier plan dans la production de sacs tissés en polypropylène. Avec une capacité de production annuelle de 12 millions de sacs, nous sommes des experts reconnus dans le domaine de l'emballage depuis plus de 15 ans." },
   { slug: "assistance-technique", title: "Assistance technique", text: "En tant qu'entreprise algérienne de premier plan dans le domaine de l'emballage, nous offrons une assistance technique complète à nos clients. Notre équipe d'experts qualifiés est là pour vous accompagner à chaque étape du processus, de la conception de produits à la résolution des défis techniques." },
   { slug: "conseil-accompagnement", title: "Conseil & Accompagnement", text: "En tant qu'entreprise algérienne spécialisée dans l'emballage, nous offrons également des conseils et un accompagnement personnalisé à nos clients. Nous comprenons les défis auxquels vous êtes confrontés dans le domaine de l'emballage, c'est pourquoi notre équipe d'experts qualifiés est là pour vous fournir des recommandations avisées et des solutions adaptées à vos besoins spécifiques." },
-  { slug: "support-normalisation", title: "Support de normalisation", text: "En tant qu'entreprise algérienne engagée, nous comprenons l'importance des normes de qualité et de sécurité dans l'industrie de l'emballage. Nous vous guidons et vous soutenons dans la conformité aux normes internationales en matière d'emballage, en fournissant des conseils d'experts et des solutions sur mesure." },
+  { slug: "support-de-normalisation", title: "Support de normalisation", text: "En tant qu'entreprise algérienne engagée, nous comprenons l'importance des normes de qualité et de sécurité dans l'industrie de l'emballage. Nous vous guidons et vous soutenons dans la conformité aux normes internationales en matière d'emballage, en fournissant des conseils d'experts et des solutions sur mesure." },
 ];
 
 export const products = [
@@ -31,4 +31,28 @@ export const contact = {
   youtube: "https://www.youtube.com/channel/UC9rBdtyzsg-xb5FrcPxndYA",
   linkedin: "https://www.linkedin.com/in/algerian-pack-and-bag-81192827b/",
   whatsapp: "https://wa.me/+213561683925",
+};
+
+type Pair = [string, string];
+const ppSpecs: Pair[] = [
+  ["Longueur du sac", "50 à 130 cm"], ["Largeur du sac", "30 à 70 cm"], ["Impression", "1 à 4 couleurs"],
+  ["Densité de la toile", "47 à 85 g/m²"], ["Lamination", "Non"], ["Couleur de la toile", "Oui / Non"], ["Traitement UV", "Oui / Non"],
+];
+const dims: Pair[] = [["5 kg", "51 × 30 ou 32 cm"], ["10 kg", "56 × 40 ou 42 cm"], ["25 kg", "80 × 50 cm"], ["50 kg", "100 × 60 cm"], ["100 kg", "120 × 70 cm"]];
+
+/** Contenu des fiches produit. Toute section absente ou vide est masquée. */
+export const productDetails: Record<string, { intro?: string; applications?: Pair[]; applicationsNote?: string; advantages?: Pair[]; specs?: Pair[]; dimensions?: Pair[] }> = {
+  "sacs-tisses-en-polypropylene": {
+    intro: "Les sacs tissés en polypropylène sont des emballages résistants et économiques pour transporter et stocker des produits en vrac, tels que le sucre, le riz, les aliments pour animaux, la farine, le malt, le charbon, etc. Ils sont fabriqués à partir d'une résine thermoplastique obtenue par polymérisation du propylène. Ils sont légers, respirants et peuvent être imprimés avec une qualité photo à des fins marketing. Ils sont également 100 % recyclables et adaptés aux machines de conditionnement manuelles ou automatiques.",
+    applications: [["Agriculture", "céréales, graines, légumes, fruits"], ["Industrie alimentaire", "farines, sucres, épices, fruits secs, légumes secs"], ["Industrie chimique", "engrais, pesticides, produits pharmaceutiques"], ["Construction", "sable, gravier, ciment"], ["Commerce de détail", "jouets, articles de sport, articles ménagers"]],
+    applicationsNote: "En résumé, le sac tissé en polypropylène est largement utilisé dans de nombreuses industries en raison de sa résistance, de sa légèreté et de sa facilité d'utilisation.",
+    advantages: [["Durabilité", "extrêmement résistants et durables, idéaux pour une utilisation intensive"], ["Résistance à l'eau", ""], ["Facilité de nettoyage", ""], ["Légèreté", "faciles à transporter et à manipuler"], ["Réutilisables", "plus écologiques que les sacs plastiques jetables"], ["Personnalisables", "logos, images et textes, parfaits pour la promotion de la marque"], ["Économiques", "abordables"]],
+    specs: ppSpecs, dimensions: dims,
+  },
+  "sacs-tisses-lamines-en-polypropylene": {
+    intro: "Les sacs tissés laminés en polypropylène sont fabriqués à partir de tissu en polypropylène, un polymère thermoplastique. Ils sont renforcés par un revêtement laminé qui améliore leur résistance, leur durabilité et leur étanchéité.",
+    applications: [["Emballage alimentaire", "riz, sucre, farine, céréales, légumes ; barrière efficace contre l'humidité, les odeurs et les contaminations"], ["Industrie agricole", "semences, aliments pour animaux, engrais ; résistance à la perforation et à la déchirure"], ["Construction", "ciment, sable, graviers ; excellente résistance à la rupture et à la déchirure"], ["Secteur chimique", "engrais, produits chimiques industriels, minéraux ; protection contre les fuites et les réactions chimiques indésirables"]],
+    advantages: [["Résistance et durabilité", "perforation, déchirure, usure, charges lourdes, réutilisables"], ["Étanchéité", "humidité, poussière, odeurs, contaminations"], ["Personnalisation", "logo, informations produit, éléments graphiques"], ["Coût abordable", "excellent rapport qualité-prix"]],
+    specs: ppSpecs.map(([k, v]) => [k, k === "Lamination" ? "16 à 30 g/m²" : v] as Pair), dimensions: dims,
+  },
 };
