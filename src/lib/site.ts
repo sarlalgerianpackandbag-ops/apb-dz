@@ -14,7 +14,7 @@ export const products = [
 
 export const aboutLinks = [
   ["Qui sommes-nous", "qui"], ["Pourquoi nous choisir", "why"], ["Nos valeurs", "valeurs"],
-  ["Nos chiffres clés", "realisation"], ["Notre équipe", "team"], ["FAQ", "faq"], ["Témoignages", "temoignages"],
+  ["Nos chiffres clés", "realisation"], ["FAQ", "faq"], ["Témoignages", "temoignages"],
 ] as const;
 
 /** Compteurs : laisser value à null tant que la donnée n'est pas fournie (la zone est alors masquée). */
