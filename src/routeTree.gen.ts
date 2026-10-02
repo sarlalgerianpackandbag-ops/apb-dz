@@ -10,33 +10,194 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ConditionsDUtilisationRouteImport } from './routes/conditions-d-utilisation'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DemandeDeDevisRouteImport } from './routes/demande-de-devis'
+import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
+import { Route as PresseRouteImport } from './routes/presse'
+import { Route as RecrutementRouteImport } from './routes/recrutement'
+import { Route as ReservationRendezVousRouteImport } from './routes/reservation-rendez-vous'
+import { Route as ProduitsIndexRouteImport } from './routes/produits.index'
+import { Route as ProduitsSlugRouteImport } from './routes/produits.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsDUtilisationRoute = ConditionsDUtilisationRouteImport.update({
+  id: '/conditions-d-utilisation',
+  path: '/conditions-d-utilisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemandeDeDevisRoute = DemandeDeDevisRouteImport.update({
+  id: '/demande-de-devis',
+  path: '/demande-de-devis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitiqueDeConfidentialiteRoute =
+  PolitiqueDeConfidentialiteRouteImport.update({
+    id: '/politique-de-confidentialite',
+    path: '/politique-de-confidentialite',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PresseRoute = PresseRouteImport.update({
+  id: '/presse',
+  path: '/presse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecrutementRoute = RecrutementRouteImport.update({
+  id: '/recrutement',
+  path: '/recrutement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReservationRendezVousRoute = ReservationRendezVousRouteImport.update({
+  id: '/reservation-rendez-vous',
+  path: '/reservation-rendez-vous',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProduitsIndexRoute = ProduitsIndexRouteImport.update({
+  id: '/produits/',
+  path: '/produits/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProduitsSlugRoute = ProduitsSlugRouteImport.update({
+  id: '/produits/$slug',
+  path: '/produits/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
+  '/contact': typeof ContactRoute
+  '/demande-de-devis': typeof DemandeDeDevisRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/presse': typeof PresseRoute
+  '/recrutement': typeof RecrutementRoute
+  '/reservation-rendez-vous': typeof ReservationRendezVousRoute
+  '/produits/$slug': typeof ProduitsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/produits/': typeof ProduitsIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
+  '/contact': typeof ContactRoute
+  '/demande-de-devis': typeof DemandeDeDevisRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/presse': typeof PresseRoute
+  '/recrutement': typeof RecrutementRoute
+  '/reservation-rendez-vous': typeof ReservationRendezVousRoute
+  '/produits/$slug': typeof ProduitsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/produits': typeof ProduitsIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
+  '/contact': typeof ContactRoute
+  '/demande-de-devis': typeof DemandeDeDevisRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/presse': typeof PresseRoute
+  '/recrutement': typeof RecrutementRoute
+  '/reservation-rendez-vous': typeof ReservationRendezVousRoute
+  '/produits/$slug': typeof ProduitsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/produits/': typeof ProduitsIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/conditions-d-utilisation'
+    | '/contact'
+    | '/demande-de-devis'
+    | '/politique-de-confidentialite'
+    | '/presse'
+    | '/recrutement'
+    | '/reservation-rendez-vous'
+    | '/produits/$slug'
+    | '/services/$slug'
+    | '/produits/'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/conditions-d-utilisation'
+    | '/contact'
+    | '/demande-de-devis'
+    | '/politique-de-confidentialite'
+    | '/presse'
+    | '/recrutement'
+    | '/reservation-rendez-vous'
+    | '/produits/$slug'
+    | '/services/$slug'
+    | '/produits'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/conditions-d-utilisation'
+    | '/contact'
+    | '/demande-de-devis'
+    | '/politique-de-confidentialite'
+    | '/presse'
+    | '/recrutement'
+    | '/reservation-rendez-vous'
+    | '/produits/$slug'
+    | '/services/$slug'
+    | '/produits/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  ConditionsDUtilisationRoute: typeof ConditionsDUtilisationRoute
+  ContactRoute: typeof ContactRoute
+  DemandeDeDevisRoute: typeof DemandeDeDevisRoute
+  PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
+  PresseRoute: typeof PresseRoute
+  RecrutementRoute: typeof RecrutementRoute
+  ReservationRendezVousRoute: typeof ReservationRendezVousRoute
+  ProduitsSlugRoute: typeof ProduitsSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  ProduitsIndexRoute: typeof ProduitsIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +209,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions-d-utilisation': {
+      id: '/conditions-d-utilisation'
+      path: '/conditions-d-utilisation'
+      fullPath: '/conditions-d-utilisation'
+      preLoaderRoute: typeof ConditionsDUtilisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demande-de-devis': {
+      id: '/demande-de-devis'
+      path: '/demande-de-devis'
+      fullPath: '/demande-de-devis'
+      preLoaderRoute: typeof DemandeDeDevisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politique-de-confidentialite': {
+      id: '/politique-de-confidentialite'
+      path: '/politique-de-confidentialite'
+      fullPath: '/politique-de-confidentialite'
+      preLoaderRoute: typeof PolitiqueDeConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presse': {
+      id: '/presse'
+      path: '/presse'
+      fullPath: '/presse'
+      preLoaderRoute: typeof PresseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recrutement': {
+      id: '/recrutement'
+      path: '/recrutement'
+      fullPath: '/recrutement'
+      preLoaderRoute: typeof RecrutementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reservation-rendez-vous': {
+      id: '/reservation-rendez-vous'
+      path: '/reservation-rendez-vous'
+      fullPath: '/reservation-rendez-vous'
+      preLoaderRoute: typeof ReservationRendezVousRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produits/': {
+      id: '/produits/'
+      path: '/produits'
+      fullPath: '/produits/'
+      preLoaderRoute: typeof ProduitsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produits/$slug': {
+      id: '/produits/$slug'
+      path: '/produits/$slug'
+      fullPath: '/produits/$slug'
+      preLoaderRoute: typeof ProduitsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  ConditionsDUtilisationRoute: ConditionsDUtilisationRoute,
+  ContactRoute: ContactRoute,
+  DemandeDeDevisRoute: DemandeDeDevisRoute,
+  PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
+  PresseRoute: PresseRoute,
+  RecrutementRoute: RecrutementRoute,
+  ReservationRendezVousRoute: ReservationRendezVousRoute,
+  ProduitsSlugRoute: ProduitsSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
+  ProduitsIndexRoute: ProduitsIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
