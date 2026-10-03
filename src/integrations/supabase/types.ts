@@ -14,7 +14,144 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      appointment_requests: {
+        Row: {
+          created_at: string
+          date_souhaitee: string
+          email: string
+          id: string
+          nom: string
+          societe: string | null
+          sujet: string
+          telephone: string
+        }
+        Insert: {
+          created_at?: string
+          date_souhaitee: string
+          email: string
+          id?: string
+          nom: string
+          societe?: string | null
+          sujet: string
+          telephone: string
+        }
+        Update: {
+          created_at?: string
+          date_souhaitee?: string
+          email?: string
+          id?: string
+          nom?: string
+          societe?: string | null
+          sujet?: string
+          telephone?: string
+        }
+        Relationships: []
+      }
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          nom: string
+          objet: string
+          societe: string | null
+          telephone: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          nom: string
+          objet: string
+          societe?: string | null
+          telephone?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          nom?: string
+          objet?: string
+          societe?: string | null
+          telephone?: string | null
+        }
+        Relationships: []
+      }
+      job_applications: {
+        Row: {
+          created_at: string
+          cv_path: string
+          email: string
+          id: string
+          nom: string
+          poste: string
+          telephone: string
+        }
+        Insert: {
+          created_at?: string
+          cv_path: string
+          email: string
+          id?: string
+          nom: string
+          poste: string
+          telephone: string
+        }
+        Update: {
+          created_at?: string
+          cv_path?: string
+          email?: string
+          id?: string
+          nom?: string
+          poste?: string
+          telephone?: string
+        }
+        Relationships: []
+      }
+      quote_requests: {
+        Row: {
+          capacite: string
+          couleurs: string | null
+          created_at: string
+          email: string
+          id: string
+          message: string | null
+          nom: string
+          quantite: string
+          societe: string
+          telephone: string
+          type_produit: string
+        }
+        Insert: {
+          capacite: string
+          couleurs?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          message?: string | null
+          nom: string
+          quantite: string
+          societe: string
+          telephone: string
+          type_produit: string
+        }
+        Update: {
+          capacite?: string
+          couleurs?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string | null
+          nom?: string
+          quantite?: string
+          societe?: string
+          telephone?: string
+          type_produit?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
