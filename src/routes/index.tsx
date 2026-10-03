@@ -1,11 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Clock, Factory, Handshake, Tag, Truck, Wrench, Compass, ShieldCheck } from "lucide-react";
 import hero from "@/assets/hero-factory.jpg";
-import pp from "@/assets/prod-pp.jpg.asset.json";
-import lam from "@/assets/prod-lamine.jpg.asset.json";
-import bopp from "@/assets/prod-bopp.jpg.asset.json";
-import toile from "@/assets/prod-toile.jpg.asset.json";
 import { Reveal } from "@/components/Reveal";
+import { ProductCard } from "@/components/ProductCard";
 import { SectionHead, StatsSection, ValuesSection } from "@/components/CompanySections";
 import { products, services } from "@/lib/site";
 
@@ -28,7 +25,6 @@ const pillars = [
   { Icon: Tag, title: "Meilleure offre", text: "Nous nous engageons à fournir à nos partenaires ou futurs partenaires des tarifs appropriés et étudiés, proposant ainsi le meilleur rapport qualité/prix." },
 ];
 const serviceIcons = [Factory, Wrench, Compass, ShieldCheck];
-const productImgs = [pp.url, lam.url, bopp.url, toile.url];
 
 function Index() {
   return (
@@ -96,22 +92,7 @@ function Index() {
       <section className="container-apb py-20 md:py-28">
         <SectionHead eyebrow="Produits" title="Nos Produits" sub="La qualité à votre portée." />
         <div className="mt-12 grid gap-8 md:grid-cols-2">
-          {products.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 100} className="group flex flex-col overflow-hidden rounded-xl bg-card shadow-soft">
-              <div className="aspect-[16/10] overflow-hidden bg-muted">
-                <img src={productImgs[i]} alt={p.menu} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </div>
-              <div className="flex flex-1 flex-col p-8">
-                <p className="eyebrow">{p.ref}</p>
-                <h3 className="mt-2 text-2xl font-semibold">{p.title}</h3>
-                <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">{p.text}</p>
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
-                  <span className="text-xs font-medium text-muted-foreground">Fabriqués par Algerian Pack &amp; Bag</span>
-                  <Link to="/produits/$slug" params={{ slug: p.slug }} className="btn-primary !py-2.5">Découvrez plus</Link>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+          {products.map((p, i) => <ProductCard key={p.slug} p={p} delay={(i % 2) * 100} />)}
         </div>
       </section>
 
