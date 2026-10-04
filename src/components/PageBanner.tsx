@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import hero from "@/assets/hero-factory.jpg";
+import hero from "@/assets/hero-factory.webp";
 
 export function PageBanner({ eyebrow, title, sub }: { eyebrow?: string; title: string; sub?: string }) {
   return (

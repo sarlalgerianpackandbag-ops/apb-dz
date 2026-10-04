@@ -66,7 +66,7 @@ function ProductPage() {
       <section className="container-apb py-16 md:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal className="overflow-hidden rounded-xl shadow-soft">
-            <img src={productImages[slug]} alt={p.menu} className="aspect-[4/3] w-full object-cover" />
+            <img src={productImages[slug]} loading="lazy" decoding="async" alt={p.menu} className="aspect-[4/3] w-full object-cover" />
           </Reveal>
           <Reveal delay={100}>
             <p className="eyebrow">Fabriqués par Algerian Pack &amp; Bag</p>
