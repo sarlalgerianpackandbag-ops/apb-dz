@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ConditionsDUtilisationRouteImport } from './routes/conditions-d-utilisation'
+import { Route as ConditionsDutilisationRouteImport } from './routes/conditions-dutilisation'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DemandeDeDevisRouteImport } from './routes/demande-de-devis'
 import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
@@ -36,6 +37,11 @@ const AProposRoute = AProposRouteImport.update({
 const ConditionsDUtilisationRoute = ConditionsDUtilisationRouteImport.update({
   id: '/conditions-d-utilisation',
   path: '/conditions-d-utilisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsDutilisationRoute = ConditionsDutilisationRouteImport.update({
+  id: '/conditions-dutilisation',
+  path: '/conditions-dutilisation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
+  '/conditions-dutilisation': typeof ConditionsDutilisationRoute
   '/contact': typeof ContactRoute
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
+  '/conditions-dutilisation': typeof ConditionsDutilisationRoute
   '/contact': typeof ContactRoute
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
+  '/conditions-dutilisation': typeof ConditionsDutilisationRoute
   '/contact': typeof ContactRoute
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
@@ -142,6 +151,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/conditions-d-utilisation'
+    | '/conditions-dutilisation'
     | '/contact'
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/conditions-d-utilisation'
+    | '/conditions-dutilisation'
     | '/contact'
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
@@ -172,6 +183,7 @@ export interface FileRouteTypes {
     | '/'
     | '/a-propos'
     | '/conditions-d-utilisation'
+    | '/conditions-dutilisation'
     | '/contact'
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
@@ -188,6 +200,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   ConditionsDUtilisationRoute: typeof ConditionsDUtilisationRoute
+  ConditionsDutilisationRoute: typeof ConditionsDutilisationRoute
   ContactRoute: typeof ContactRoute
   DemandeDeDevisRoute: typeof DemandeDeDevisRoute
   PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/conditions-d-utilisation'
       fullPath: '/conditions-d-utilisation'
       preLoaderRoute: typeof ConditionsDUtilisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions-dutilisation': {
+      id: '/conditions-dutilisation'
+      path: '/conditions-dutilisation'
+      fullPath: '/conditions-dutilisation'
+      preLoaderRoute: typeof ConditionsDutilisationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -300,6 +320,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   ConditionsDUtilisationRoute: ConditionsDUtilisationRoute,
+  ConditionsDutilisationRoute: ConditionsDutilisationRoute,
   ContactRoute: ContactRoute,
   DemandeDeDevisRoute: DemandeDeDevisRoute,
   PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
