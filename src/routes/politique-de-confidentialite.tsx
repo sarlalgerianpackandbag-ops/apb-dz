@@ -1,14 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageStub } from "@/components/PageStub";
+import { LegalPage } from "@/components/LegalPage";
+import { privacy } from "@/lib/legal";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/politique-de-confidentialite")({
-  head: () => ({
-    meta: [
-      { title: "Politique de confidentialité — Algerian Pack & Bag" },
-      { name: "description", content: "Politique de confidentialité — Algerian Pack & Bag, fabricant algérien de sacs tissés en polypropylène." },
-      { property: "og:title", content: "Politique de confidentialité — Algerian Pack & Bag" },
-      { property: "og:description", content: "Politique de confidentialité — Algerian Pack & Bag, fabricant algérien de sacs tissés en polypropylène." },
-    ],
-  }),
-  component: () => <PageStub eyebrow="Informations légales" title="Politique de confidentialité" />,
+  head: () => pageHead("/politique-de-confidentialite", "Politique de confidentialité — Algerian Pack & Bag", "Comment Algerian Pack and Bag collecte, utilise et protège les données transmises via les formulaires du site."),
+  component: () => <LegalPage title="Politique de confidentialité" sections={privacy} />,
 });

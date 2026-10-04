@@ -5,7 +5,7 @@ import { contact } from "@/lib/site";
 
 const links = [
   ["Accueil", "/"], ["À propos", "/a-propos"], ["Services", "/services"], ["Produits", "/produits"],
-  ["Politique de confidentialité", "/politique-de-confidentialite"], ["Conditions d'utilisation", "/conditions-d-utilisation"],
+  ["Politique de confidentialité", "/politique-de-confidentialite"], ["Conditions d'utilisation", "/conditions-dutilisation"],
   ["Recrutement", "/recrutement"], ["Presse", "/presse"],
 ] as const;
 

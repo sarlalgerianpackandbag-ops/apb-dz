@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Clock, Factory, Handshake, Tag, Truck, Wrench, Compass, ShieldCheck } from "lucide-react";
-import hero from "@/assets/hero-factory.jpg";
+import hero from "@/assets/hero-factory.webp";
 import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHead, StatsSection, ValuesSection } from "@/components/CompanySections";
