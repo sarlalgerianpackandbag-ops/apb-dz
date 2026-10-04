@@ -3,10 +3,12 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import type { ZodSchema } from "zod";
 
 type Errors = Record<string, string>;
+type Keys = "nom"|"societe"|"email"|"telephone"|"objet"|"message"|"type_produit"|"capacite"|"quantite"|"couleurs"|"date_souhaitee"|"sujet"|"poste";
+export type FieldErrors = Partial<Record<Keys, string>>;
 
 export const inputCls = "w-full rounded-xl border border-input bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30 aria-[invalid=true]:border-destructive";
 
-export function Field({ name, label, required, error, children, hint }: { name: string; label: string; required?: boolean; error?: string; children: ReactNode; hint?: string }) {
+export function Field({ name, label, required, error, children, hint }: { name: string; label: string; required?: boolean; error?: string | undefined; children: ReactNode; hint?: string | undefined }) {
   return (
     <div>
       <label htmlFor={name} className="mb-1.5 block text-sm font-medium">{label}{required && <span className="text-destructive"> *</span>}</label>
@@ -48,7 +50,7 @@ export function useForm(schema: ZodSchema | null, send: (fd: FormData) => Promis
     }
   };
   const a = (name: string) => ({ id: name, name, "aria-invalid": !!errors[name], "aria-describedby": errors[name] ? `${name}-err` : undefined });
-  return { errors, status, message, onSubmit, a };
+  return { errors: errors as FieldErrors, status, message, onSubmit, a };
 }
 
 export function Honeypot() {
