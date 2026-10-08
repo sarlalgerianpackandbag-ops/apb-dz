@@ -1,0 +1,163 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { inputCls } from "@/components/FormKit";
+import type { Database } from "@/integrations/supabase/types";
+
+type Quote = Database["public"]["Tables"]["quote_requests"]["Row"];
+
+const STATUTS = [
+  { v: "nouveau", l: "Nouveau" },
+  { v: "en_cours", l: "En cours" },
+  { v: "traite", l: "Traité" },
+  { v: "archive", l: "Archivé" },
+] as const;
+const label = (v: string) => STATUTS.find((s) => s.v === v)?.l ?? v;
+
+export const Route = createFileRoute("/_authenticated/admin")({
+  head: () => ({
+    meta: [
+      { title: "Demandes de devis — Administration APB" },
+      { name: "description", content: "Suivi des demandes de devis reçues." },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Administration APB" },
+      { property: "og:description", content: "Suivi des demandes de devis reçues." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: AdminPage,
+});
+
+function AdminPage() {
+  const qc = useQueryClient();
+  const nav = useNavigate();
+  const isAdmin = useQuery({
+    queryKey: ["is-admin"],
+    queryFn: async () => {
+      const { data: u } = await supabase.auth.getUser();
+      const { data } = await supabase.from("user_roles").select("role").eq("user_id", u.user!.id).eq("role", "admin");
+      return (data?.length ?? 0) > 0;
+    },
+  });
+  const quotes = useQuery({
+    queryKey: ["quotes"],
+    enabled: isAdmin.data === true,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("quote_requests").select("*").order("created_at", { ascending: false });
+      if (error) throw error;
+      return data as Quote[];
+    },
+  });
+  const [q, setQ] = useState("");
+  const [statut, setStatut] = useState("");
+  const [produit, setProduit] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const rows = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    return (quotes.data ?? []).filter((r) =>
+      (!statut || r.statut === statut) && (!produit || r.type_produit === produit) &&
+      (!s || [r.societe, r.nom, r.email, r.telephone].some((x) => x.toLowerCase().includes(s))));
+  }, [quotes.data, q, statut, produit]);
+
+  async function update(id: string, patch: Partial<Pick<Quote, "statut" | "notes_internes">>) {
+    await supabase.from("quote_requests").update(patch).eq("id", id);
+    qc.invalidateQueries({ queryKey: ["quotes"] });
+  }
+
+  async function signOut() {
+    await qc.cancelQueries(); qc.clear();
+    await supabase.auth.signOut();
+    nav({ to: "/auth", replace: true });
+  }
+
+  function exportCsv() {
+    const cols = ["created_at", "statut", "societe", "nom", "email", "telephone", "type_produit", "capacite", "quantite", "couleurs", "message", "notes_internes"] as const;
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [cols.join(";"), ...rows.map((r) => cols.map((c) => esc(r[c])).join(";"))].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+    a.download = "demandes-de-devis.csv"; a.click();
+  }
+
+  const all = quotes.data ?? [];
+  return (
+    <section className="container-apb min-h-screen pt-28 pb-16">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-display text-3xl font-semibold text-foreground">Demandes de devis</h1>
+        <button onClick={signOut} className="btn-outline text-foreground">Se déconnecter</button>
+      </div>
+
+      {isAdmin.data === false && (
+        <p className="mt-8 rounded-xl bg-card p-6 text-muted-foreground shadow-soft">Votre compte n'a pas les droits d'administration.</p>
+      )}
+
+      {isAdmin.data && (
+        <>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[{ l: "Total", n: all.length }, ...STATUTS.slice(0, 3).map((s) => ({ l: s.l, n: all.filter((r) => r.statut === s.v).length }))].map((k) => (
+              <div key={k.l} className="rounded-xl bg-card p-4 shadow-soft">
+                <p className="text-sm text-muted-foreground">{k.l}</p>
+                <p className="font-display text-2xl font-semibold text-foreground">{k.n}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <input className={`${inputCls} max-w-xs`} placeholder="Rechercher (société, nom, email, tél.)" value={q} onChange={(e) => setQ(e.target.value)} />
+            <select className={`${inputCls} max-w-[180px]`} value={statut} onChange={(e) => setStatut(e.target.value)}>
+              <option value="">Tous les statuts</option>
+              {STATUTS.map((s) => <option key={s.v} value={s.v}>{s.l}</option>)}
+            </select>
+            <select className={`${inputCls} max-w-[180px]`} value={produit} onChange={(e) => setProduit(e.target.value)}>
+              <option value="">Tous les produits</option>
+              {["PP", "PP laminé", "BOPP", "Toile tissée"].map((p) => <option key={p}>{p}</option>)}
+            </select>
+            <button onClick={exportCsv} className="btn-outline text-foreground">Exporter CSV</button>
+          </div>
+
+          {quotes.isLoading && <p className="mt-8 text-muted-foreground">Chargement…</p>}
+          {!quotes.isLoading && rows.length === 0 && <p className="mt-8 text-muted-foreground">Aucune demande.</p>}
+
+          <ul className="mt-6 space-y-3">
+            {rows.map((r) => {
+              const wa = r.telephone.replace(/[^0-9]/g, "").replace(/^0/, "213");
+              return (
+                <li key={r.id} className="rounded-xl bg-card p-5 shadow-soft">
+                  <button className="flex w-full flex-wrap items-center justify-between gap-2 text-left" onClick={() => setOpenId(openId === r.id ? null : r.id)}>
+                    <div>
+                      <p className="font-semibold text-foreground">{r.societe} — {r.nom}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {new Date(r.created_at).toLocaleDateString("fr-FR")} · {r.type_produit} · {r.capacite} · {r.quantite}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">{label(r.statut)}</span>
+                  </button>
+                  {openId === r.id && (
+                    <div className="mt-4 grid gap-4 border-t border-border pt-4 md:grid-cols-2">
+                      <div className="space-y-1 text-sm">
+                        <p><a className="text-primary underline" href={`mailto:${r.email}`}>{r.email}</a></p>
+                        <p><a className="text-primary underline" href={`tel:${r.telephone}`}>{r.telephone}</a> · <a className="text-primary underline" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer">WhatsApp</a></p>
+                        {r.couleurs && <p>Couleurs d'impression : {r.couleurs}</p>}
+                        {r.message && <p className="whitespace-pre-line text-muted-foreground">{r.message}</p>}
+                      </div>
+                      <div className="space-y-3">
+                        <select className={inputCls} value={r.statut} onChange={(e) => update(r.id, { statut: e.target.value })}>
+                          {STATUTS.map((s) => <option key={s.v} value={s.v}>{s.l}</option>)}
+                        </select>
+                        <textarea className={inputCls} rows={3} placeholder="Notes internes" defaultValue={r.notes_internes ?? ""}
+                          onBlur={(e) => e.target.value !== (r.notes_internes ?? "") && update(r.id, { notes_internes: e.target.value || null })} />
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
