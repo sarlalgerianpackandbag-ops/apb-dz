@@ -4,14 +4,14 @@ import { Award, BadgeCheck, Check, ChevronLeft, ChevronRight, Handshake, Layers,
 import hero from "@/assets/hero-factory.webp";
 import { Reveal, useInView } from "@/components/Reveal";
 import { SectionHead, StatsSection, ValuesSection } from "@/components/CompanySections";
+import { Breadcrumbs } from "@/components/PageBanner";
+import { pageHead } from "@/lib/seo";
 
 const title = "À propos — Algerian Pack & Bag";
 const desc = "Algerian Pack and Bag : spécialiste de l'emballage en Algérie. Qualité, innovation et service client au cœur de notre savoir-faire.";
 
 export const Route = createFileRoute("/a-propos")({
-  head: () => ({
-    meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }],
-  }),
+  head: () => pageHead("/a-propos", title, desc),
   component: About,
 });
 
@@ -123,6 +123,7 @@ function About() {
         <img src={hero} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="container-apb relative">
+          <Breadcrumbs items={[{ label: "À propos" }]} />
           <p className="eyebrow">À propos</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-5xl">Algerian Pack &amp; Bag</h1>
         </div>

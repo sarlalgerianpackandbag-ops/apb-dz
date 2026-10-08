@@ -15,25 +15,50 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://apb-dz.lovable.app/#org",
+      name: "Algerian Pack and Bag",
+      alternateName: "APB",
+      url: "https://apb-dz.lovable.app",
+      logo: "https://apb-dz.lovable.app/favicon.png",
+      email: "contact@apb-dz.com",
+      telephone: ["+213561683925", "+213561683920"],
+    },
+    {
+      "@type": "LocalBusiness",
+      name: "Algerian Pack and Bag",
+      parentOrganization: { "@id": "https://apb-dz.lovable.app/#org" },
+      url: "https://apb-dz.lovable.app",
+      email: "contact@apb-dz.com",
+      telephone: "+213561683925",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Cité 1010 Logts, Bt 01, local N°07, Haï El Badr",
+        addressLocality: "Bachdjerah",
+        addressRegion: "Alger",
+        addressCountry: "DZ",
+      },
+    },
+  ],
+};
+
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <section className="flex min-h-[80vh] items-center justify-center bg-background px-4 pt-20">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+        <p className="font-display text-7xl font-bold text-primary">404</p>
+        <h1 className="mt-4 text-2xl font-semibold text-foreground">Page introuvable</h1>
+        <p className="mt-3 text-muted-foreground">La page que vous cherchez n'existe pas ou a été déplacée.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link to="/" className="btn-primary">Retour à l'accueil</Link>
+          <Link to="/contact" className="btn-outline text-foreground">Contactez-nous</Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -80,9 +105,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Algerian Pack & Bag — Sacs tissés en polypropylène" },
-      { name: "description", content: "Fabricant algérien de sacs tissés en polypropylène." },
-      { property: "og:type", content: "website" },
+      { title: "Page introuvable — Algerian Pack & Bag" },
+            { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -104,6 +128,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="fr">
       <head>
         <HeadContent />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
         {children}
