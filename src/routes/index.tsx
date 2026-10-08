@@ -5,17 +5,13 @@ import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHead, StatsSection, ValuesSection } from "@/components/CompanySections";
 import { products, services } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
 
-const title = "Algerian Pack & Bag — Votre partenaire emballage en Algérie";
-const desc = "Fabricant algérien de sacs tissés en polypropylène : sacs PP, laminés, BOPP et toiles tissées. Jusqu'à 12 millions de sacs par an.";
+const title = "Algerian Pack & Bag - Votre Partenaire Emballage - Algérie";
+const desc = "Algerian Pack and Bag, fabricant algérien de sacs tissés en polypropylène : production, assistance technique, conseil et normalisation.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title }, { name: "description", content: desc },
-      { property: "og:title", content: title }, { property: "og:description", content: desc },
-    ],
-  }),
+  head: () => pageHead("/", title, desc),
   component: Index,
 });
 
