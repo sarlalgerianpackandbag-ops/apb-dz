@@ -15,6 +15,13 @@
       "when": 1791495602987,
       "tag": "0001_admin_quotes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791531178300,
+      "tag": "0002_quote_history",
+      "breakpoints": true
     }
   ]
 }
