@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { inputCls } from "@/components/FormKit";
 import type { Database } from "@/integrations/supabase/types";
+import { downloadCsv } from "@/lib/csv";
 
 type Quote = Database["public"]["Tables"]["quote_requests"]["Row"];
 
@@ -15,16 +16,6 @@ const STATUTS = [
 ] as const;
 const label = (v: string) => STATUTS.find((s) => s.v === v)?.l ?? v;
 
-const cell = (v: string | number | null | undefined) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-
-function downloadCsv(name: string, cols: string[], rows: (string | number | null)[][]) {
-  const csv = [cols, ...rows].map((r) => r.map(cell).join(";")).join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
 
 function History({ quoteId }: { quoteId: string }) {
   const { data, isLoading } = useQuery({
