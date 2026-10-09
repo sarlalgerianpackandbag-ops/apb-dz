@@ -82,6 +82,25 @@ function Journal({ quotes }: { quotes: Quote[] }) {
       (!from || t >= new Date(from + "T00:00:00").getTime()) && (!to || t <= new Date(to + "T23:59:59").getTime());
   }), [events.data, quoteId, admin, kind, from, to]);
 
+  function exportCsv() {
+    downloadCsv("journal-des-demandes.csv",
+      ["Date", "Heure", "Administrateur", "Demande", "Type", "Ancien statut", "Nouveau statut", "Note"],
+      rows.map((e) => {
+        const d = new Date(e.created_at);
+        const r = byId.get(e.quote_id);
+        return [
+          d.toLocaleDateString("fr-FR"),
+          d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+          e.actor_email ?? "Inconnu",
+          r ? `${r.societe} — ${r.nom}` : "Demande supprimée",
+          e.kind === "statut" ? "Statut" : "Note",
+          e.kind === "statut" ? label(e.old_value ?? "") : "",
+          e.kind === "statut" ? label(e.new_value ?? "") : "",
+          e.kind === "note" ? (e.new_value || "supprimée") : "",
+        ];
+      }));
+  }
+
   return (
     <div className="mt-6">
       <div className="flex flex-wrap items-end gap-3">
@@ -100,6 +119,7 @@ function Journal({ quotes }: { quotes: Quote[] }) {
         </select>
         <label className="text-xs text-muted-foreground">Du<input type="date" className={inputCls} value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label className="text-xs text-muted-foreground">Au<input type="date" className={inputCls} value={to} onChange={(e) => setTo(e.target.value)} /></label>
+        <button onClick={exportCsv} disabled={rows.length === 0} className="btn-outline text-foreground disabled:opacity-50">Exporter le journal en CSV</button>
       </div>
       {events.isLoading ? <p className="mt-6 text-muted-foreground">Chargement…</p> : rows.length === 0 ? (
         <p className="mt-6 text-muted-foreground">Aucune entrée.</p>
@@ -188,11 +208,7 @@ function AdminPage() {
 
   function exportCsv() {
     const cols = ["created_at", "statut", "societe", "nom", "email", "telephone", "type_produit", "capacite", "quantite", "couleurs", "message", "notes_internes"] as const;
-    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const csv = [cols.join(";"), ...rows.map((r) => cols.map((c) => esc(r[c])).join(";"))].join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
-    a.download = "demandes-de-devis.csv"; a.click();
+    downloadCsv("demandes-de-devis.csv", [...cols], rows.map((r) => cols.map((c) => r[c])));
   }
 
   const all = quotes.data ?? [];
