@@ -15,6 +15,40 @@ const STATUTS = [
 ] as const;
 const label = (v: string) => STATUTS.find((s) => s.v === v)?.l ?? v;
 
+function History({ quoteId }: { quoteId: string }) {
+  const { data, isLoading } = useQuery({
+    queryKey: ["quote-events", quoteId],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("quote_events").select("*").eq("quote_id", quoteId).order("created_at", { ascending: true });
+      if (error) throw error;
+      return data;
+    },
+  });
+  return (
+    <div className="md:col-span-2">
+      <h2 className="mb-2 text-sm font-semibold text-foreground">Historique</h2>
+      {isLoading ? <p className="text-sm text-muted-foreground">Chargement…</p> : !data?.length ? (
+        <p className="text-sm text-muted-foreground">Aucune modification pour l'instant.</p>
+      ) : (
+        <ol className="space-y-2 border-l border-border pl-4 text-sm">
+          {data.map((e) => (
+            <li key={e.id}>
+              <p className="text-xs text-muted-foreground">
+                {new Date(e.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · {e.actor_email ?? "Inconnu"}
+              </p>
+              {e.kind === "statut" ? (
+                <p className="text-foreground">Statut : {label(e.old_value ?? "")} → <strong>{label(e.new_value ?? "")}</strong></p>
+              ) : (
+                <p className="whitespace-pre-line text-foreground">Note : {e.new_value || <em className="text-muted-foreground">supprimée</em>}</p>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
+
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
@@ -65,6 +99,7 @@ function AdminPage() {
   async function update(id: string, patch: Partial<Pick<Quote, "statut" | "notes_internes">>) {
     await supabase.from("quote_requests").update(patch).eq("id", id);
     qc.invalidateQueries({ queryKey: ["quotes"] });
+    qc.invalidateQueries({ queryKey: ["quote-events", id] });
   }
 
   async function signOut() {
@@ -150,6 +185,7 @@ function AdminPage() {
                         <textarea className={inputCls} rows={3} placeholder="Notes internes" defaultValue={r.notes_internes ?? ""}
                           onBlur={(e) => e.target.value !== (r.notes_internes ?? "") && update(r.id, { notes_internes: e.target.value || null })} />
                       </div>
+                      <History quoteId={r.id} />
                     </div>
                   )}
                 </li>
