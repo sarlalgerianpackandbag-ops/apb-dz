@@ -140,7 +140,15 @@ function AdminPage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex gap-2">
+            {([["demandes", "Demandes"], ["journal", "Journal"]] as const).map(([k, l]) => (
+              <button key={k} onClick={() => setTab(k)} className={tab === k ? "btn-primary" : "btn-outline text-foreground"}>{l}</button>
+            ))}
+          </div>
+
+          {tab === "journal" && <Journal quotes={all} />}
+
+          <div className={`mt-6 flex flex-wrap gap-3 ${tab === "journal" ? "hidden" : ""}`}>
             <input className={`${inputCls} max-w-xs`} placeholder="Rechercher (société, nom, email, tél.)" value={q} onChange={(e) => setQ(e.target.value)} />
             <select className={`${inputCls} max-w-[180px]`} value={statut} onChange={(e) => setStatut(e.target.value)}>
               <option value="">Tous les statuts</option>
