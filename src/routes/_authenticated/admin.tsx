@@ -49,6 +49,72 @@ function History({ quoteId }: { quoteId: string }) {
   );
 }
 
+function Journal({ quotes }: { quotes: Quote[] }) {
+  const [quoteId, setQuoteId] = useState("");
+  const [admin, setAdmin] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [kind, setKind] = useState("");
+  const events = useQuery({
+    queryKey: ["quote-events-all"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("quote_events").select("*").order("created_at", { ascending: false }).limit(1000);
+      if (error) throw error;
+      return data;
+    },
+  });
+  const byId = useMemo(() => new Map(quotes.map((x) => [x.id, x])), [quotes]);
+  const admins = useMemo(() => [...new Set((events.data ?? []).map((e) => e.actor_email).filter(Boolean))] as string[], [events.data]);
+  const rows = useMemo(() => (events.data ?? []).filter((e) => {
+    const t = new Date(e.created_at).getTime();
+    return (!quoteId || e.quote_id === quoteId) && (!admin || e.actor_email === admin) && (!kind || e.kind === kind) &&
+      (!from || t >= new Date(from + "T00:00:00").getTime()) && (!to || t <= new Date(to + "T23:59:59").getTime());
+  }), [events.data, quoteId, admin, kind, from, to]);
+
+  return (
+    <div className="mt-6">
+      <div className="flex flex-wrap items-end gap-3">
+        <select className={`${inputCls} max-w-[240px]`} value={quoteId} onChange={(e) => setQuoteId(e.target.value)} aria-label="Demande">
+          <option value="">Toutes les demandes</option>
+          {quotes.map((x) => <option key={x.id} value={x.id}>{x.societe} — {x.nom}</option>)}
+        </select>
+        <select className={`${inputCls} max-w-[220px]`} value={admin} onChange={(e) => setAdmin(e.target.value)} aria-label="Administrateur">
+          <option value="">Tous les administrateurs</option>
+          {admins.map((a) => <option key={a}>{a}</option>)}
+        </select>
+        <select className={`${inputCls} max-w-[160px]`} value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Type">
+          <option value="">Statuts et notes</option>
+          <option value="statut">Statuts</option>
+          <option value="note">Notes</option>
+        </select>
+        <label className="text-xs text-muted-foreground">Du<input type="date" className={inputCls} value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+        <label className="text-xs text-muted-foreground">Au<input type="date" className={inputCls} value={to} onChange={(e) => setTo(e.target.value)} /></label>
+      </div>
+      {events.isLoading ? <p className="mt-6 text-muted-foreground">Chargement…</p> : rows.length === 0 ? (
+        <p className="mt-6 text-muted-foreground">Aucune entrée.</p>
+      ) : (
+        <ul className="mt-6 space-y-2">
+          {rows.map((e) => {
+            const r = byId.get(e.quote_id);
+            return (
+              <li key={e.id} className="rounded-xl bg-card p-4 text-sm shadow-soft">
+                <p className="text-xs text-muted-foreground">
+                  {new Date(e.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · {e.actor_email ?? "Inconnu"} · {r ? `${r.societe} — ${r.nom}` : "Demande supprimée"}
+                </p>
+                {e.kind === "statut" ? (
+                  <p className="text-foreground">Statut : {label(e.old_value ?? "")} → <strong>{label(e.new_value ?? "")}</strong></p>
+                ) : (
+                  <p className="whitespace-pre-line text-foreground">Note : {e.new_value || <em className="text-muted-foreground">supprimée</em>}</p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
@@ -88,6 +154,7 @@ function AdminPage() {
   const [statut, setStatut] = useState("");
   const [produit, setProduit] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [tab, setTab] = useState<"demandes" | "journal">("demandes");
 
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -161,10 +228,10 @@ function AdminPage() {
             <button onClick={exportCsv} className="btn-outline text-foreground">Exporter CSV</button>
           </div>
 
-          {quotes.isLoading && <p className="mt-8 text-muted-foreground">Chargement…</p>}
-          {!quotes.isLoading && rows.length === 0 && <p className="mt-8 text-muted-foreground">Aucune demande.</p>}
+          {tab === "demandes" && quotes.isLoading && <p className="mt-8 text-muted-foreground">Chargement…</p>}
+          {tab === "demandes" && !quotes.isLoading && rows.length === 0 && <p className="mt-8 text-muted-foreground">Aucune demande.</p>}
 
-          <ul className="mt-6 space-y-3">
+          <ul className={`mt-6 space-y-3 ${tab === "journal" ? "hidden" : ""}`}>
             {rows.map((r) => {
               const wa = r.telephone.replace(/[^0-9]/g, "").replace(/^0/, "213");
               return (
