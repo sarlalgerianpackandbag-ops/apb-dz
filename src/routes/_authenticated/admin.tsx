@@ -51,87 +51,143 @@ function History({ quoteId }: { quoteId: string }) {
   );
 }
 
+const PAGE_SIZE = 50;
+const BATCH = 1000;
+
 function Journal({ quotes }: { quotes: Quote[] }) {
   const [quoteId, setQuoteId] = useState("");
   const [admin, setAdmin] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [kind, setKind] = useState("");
+  const [page, setPage] = useState(0);
+  const [exporting, setExporting] = useState(false);
+  const f = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPage(0); };
+
+  const applyFilters = (qb: any) => {
+    if (quoteId) qb = qb.eq("quote_id", quoteId);
+    if (admin) qb = qb.eq("actor_email", admin);
+    if (kind) qb = qb.eq("kind", kind);
+    if (from) qb = qb.gte("created_at", new Date(from + "T00:00:00").toISOString());
+    if (to) qb = qb.lte("created_at", new Date(to + "T23:59:59").toISOString());
+    return qb;
+  };
+
   const events = useQuery({
-    queryKey: ["quote-events-all"],
+    queryKey: ["quote-events-page", quoteId, admin, kind, from, to, page],
+    placeholderData: (prev) => prev,
     queryFn: async () => {
-      const { data, error } = await supabase.from("quote_events").select("*").order("created_at", { ascending: false }).limit(1000);
+      const { data, error, count } = await applyFilters(
+        supabase.from("quote_events").select("*", { count: "exact" }),
+      ).order("created_at", { ascending: false }).range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
       if (error) throw error;
-      return data;
+      return { rows: data as Database["public"]["Tables"]["quote_events"]["Row"][], count: (count ?? 0) as number };
     },
   });
-  const byId = useMemo(() => new Map(quotes.map((x) => [x.id, x])), [quotes]);
-  const admins = useMemo(() => [...new Set((events.data ?? []).map((e) => e.actor_email).filter(Boolean))] as string[], [events.data]);
-  const rows = useMemo(() => (events.data ?? []).filter((e) => {
-    const t = new Date(e.created_at).getTime();
-    return (!quoteId || e.quote_id === quoteId) && (!admin || e.actor_email === admin) && (!kind || e.kind === kind) &&
-      (!from || t >= new Date(from + "T00:00:00").getTime()) && (!to || t <= new Date(to + "T23:59:59").getTime());
-  }), [events.data, quoteId, admin, kind, from, to]);
 
-  function exportCsv() {
-    downloadCsv("journal-des-demandes.csv",
-      ["Date", "Heure", "Administrateur", "Demande", "Type", "Ancien statut", "Nouveau statut", "Note"],
-      rows.map((e) => {
-        const d = new Date(e.created_at);
-        const r = byId.get(e.quote_id);
-        return [
-          d.toLocaleDateString("fr-FR"),
-          d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
-          e.actor_email ?? "Inconnu",
-          r ? `${r.societe} — ${r.nom}` : "Demande supprimée",
-          e.kind === "statut" ? "Statut" : "Note",
-          e.kind === "statut" ? label(e.old_value ?? "") : "",
-          e.kind === "statut" ? label(e.new_value ?? "") : "",
-          e.kind === "note" ? (e.new_value || "supprimée") : "",
-        ];
-      }));
+  const adminsQ = useQuery({
+    queryKey: ["quote-events-admins"],
+    queryFn: async () => {
+      const set = new Set<string>();
+      for (let i = 0; ; i += BATCH) {
+        const { data, error } = await supabase.from("quote_events").select("actor_email").order("created_at", { ascending: false }).range(i, i + BATCH - 1);
+        if (error) throw error;
+        data.forEach((d) => d.actor_email && set.add(d.actor_email));
+        if (data.length < BATCH) break;
+      }
+      return [...set].sort();
+    },
+  });
+
+  const byId = useMemo(() => new Map(quotes.map((x) => [x.id, x])), [quotes]);
+  const rows = events.data?.rows ?? [];
+  const total = events.data?.count ?? 0;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  async function exportCsv() {
+    setExporting(true);
+    try {
+      const all: typeof rows = [];
+      for (let i = 0; ; i += BATCH) {
+        const { data, error } = await applyFilters(supabase.from("quote_events").select("*"))
+          .order("created_at", { ascending: false }).order("id").range(i, i + BATCH - 1);
+        if (error) throw error;
+        all.push(...data);
+        if (data.length < BATCH) break;
+      }
+      downloadCsv("journal-des-demandes.csv",
+        ["Date", "Heure", "Administrateur", "Demande", "Type", "Ancien statut", "Nouveau statut", "Note"],
+        all.map((e) => {
+          const d = new Date(e.created_at);
+          const r = byId.get(e.quote_id);
+          return [
+            d.toLocaleDateString("fr-FR"),
+            d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+            e.actor_email ?? "Inconnu",
+            r ? `${r.societe} — ${r.nom}` : "Demande supprimée",
+            e.kind === "statut" ? "Statut" : "Note",
+            e.kind === "statut" ? label(e.old_value ?? "") : "",
+            e.kind === "statut" ? label(e.new_value ?? "") : "",
+            e.kind === "note" ? (e.new_value || "supprimée") : "",
+          ];
+        }));
+    } finally {
+      setExporting(false);
+    }
   }
 
   return (
     <div className="mt-6">
       <div className="flex flex-wrap items-end gap-3">
-        <select className={`${inputCls} max-w-[240px]`} value={quoteId} onChange={(e) => setQuoteId(e.target.value)} aria-label="Demande">
+        <select className={`${inputCls} max-w-[240px]`} value={quoteId} onChange={(e) => f(setQuoteId)(e.target.value)} aria-label="Demande">
           <option value="">Toutes les demandes</option>
           {quotes.map((x) => <option key={x.id} value={x.id}>{x.societe} — {x.nom}</option>)}
         </select>
-        <select className={`${inputCls} max-w-[220px]`} value={admin} onChange={(e) => setAdmin(e.target.value)} aria-label="Administrateur">
+        <select className={`${inputCls} max-w-[220px]`} value={admin} onChange={(e) => f(setAdmin)(e.target.value)} aria-label="Administrateur">
           <option value="">Tous les administrateurs</option>
-          {admins.map((a) => <option key={a}>{a}</option>)}
+          {(adminsQ.data ?? []).map((a) => <option key={a}>{a}</option>)}
         </select>
-        <select className={`${inputCls} max-w-[160px]`} value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Type">
+        <select className={`${inputCls} max-w-[160px]`} value={kind} onChange={(e) => f(setKind)(e.target.value)} aria-label="Type">
           <option value="">Statuts et notes</option>
           <option value="statut">Statuts</option>
           <option value="note">Notes</option>
         </select>
-        <label className="text-xs text-muted-foreground">Du<input type="date" className={inputCls} value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-        <label className="text-xs text-muted-foreground">Au<input type="date" className={inputCls} value={to} onChange={(e) => setTo(e.target.value)} /></label>
-        <button onClick={exportCsv} disabled={rows.length === 0} className="btn-outline text-foreground disabled:opacity-50">Exporter le journal en CSV</button>
+        <label className="text-xs text-muted-foreground">Du<input type="date" className={inputCls} value={from} onChange={(e) => f(setFrom)(e.target.value)} /></label>
+        <label className="text-xs text-muted-foreground">Au<input type="date" className={inputCls} value={to} onChange={(e) => f(setTo)(e.target.value)} /></label>
+        <button onClick={exportCsv} disabled={total === 0 || exporting} className="btn-outline text-foreground disabled:opacity-50">
+          {exporting ? "Export en cours…" : `Exporter le journal en CSV (${total})`}
+        </button>
       </div>
       {events.isLoading ? <p className="mt-6 text-muted-foreground">Chargement…</p> : rows.length === 0 ? (
         <p className="mt-6 text-muted-foreground">Aucune entrée.</p>
       ) : (
-        <ul className="mt-6 space-y-2">
-          {rows.map((e) => {
-            const r = byId.get(e.quote_id);
-            return (
-              <li key={e.id} className="rounded-xl bg-card p-4 text-sm shadow-soft">
-                <p className="text-xs text-muted-foreground">
-                  {new Date(e.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · {e.actor_email ?? "Inconnu"} · {r ? `${r.societe} — ${r.nom}` : "Demande supprimée"}
-                </p>
-                {e.kind === "statut" ? (
-                  <p className="text-foreground">Statut : {label(e.old_value ?? "")} → <strong>{label(e.new_value ?? "")}</strong></p>
-                ) : (
-                  <p className="whitespace-pre-line text-foreground">Note : {e.new_value || <em className="text-muted-foreground">supprimée</em>}</p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <ul className="mt-6 space-y-2">
+            {rows.map((e) => {
+              const r = byId.get(e.quote_id);
+              return (
+                <li key={e.id} className="rounded-xl bg-card p-4 text-sm shadow-soft">
+                  <p className="text-xs text-muted-foreground">
+                    {new Date(e.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · {e.actor_email ?? "Inconnu"} · {r ? `${r.societe} — ${r.nom}` : "Demande supprimée"}
+                  </p>
+                  {e.kind === "statut" ? (
+                    <p className="text-foreground">Statut : {label(e.old_value ?? "")} → <strong>{label(e.new_value ?? "")}</strong></p>
+                  ) : (
+                    <p className="whitespace-pre-line text-foreground">Note : {e.new_value || <em className="text-muted-foreground">supprimée</em>}</p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+            <span>{page * PAGE_SIZE + 1}–{page * PAGE_SIZE + rows.length} sur {total}</span>
+            <div className="flex items-center gap-2">
+              <button className="btn-outline text-foreground disabled:opacity-50" disabled={page === 0} onClick={() => setPage(page - 1)}>Précédent</button>
+              <span>Page {page + 1} / {pages}</span>
+              <button className="btn-outline text-foreground disabled:opacity-50" disabled={page + 1 >= pages} onClick={() => setPage(page + 1)}>Suivant</button>
+            </div>
+          </div>
+        </>
       )}
     </div>
   );
