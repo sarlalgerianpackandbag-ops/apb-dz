@@ -11,7 +11,7 @@ const nav: Item[] = [
   { label: "Accueil", to: "/" },
   { label: "À propos", to: "/a-propos", children: aboutLinks.map(([l, h]) => ({ label: l, to: "/a-propos", hash: h })) },
   { label: "Services", to: "/services", children: services.map((s) => ({ label: s.title, to: "/services/$slug", params: { slug: s.slug } })) },
-  { label: "Produits", to: "/produits", children: products.map((p) => ({ label: p.menu, to: "/produits/$slug", params: { slug: p.slug } })) },
+  { label: "Produits", to: "/produits", children: [...products.map((p) => ({ label: p.menu, to: "/produits/$slug", params: { slug: p.slug } })), { label: "Conseiller emballage", to: "/conseiller-emballage" }] },
   { label: "Contact", to: "/contact" },
 ];
 

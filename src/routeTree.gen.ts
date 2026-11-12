@@ -15,6 +15,7 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConditionsDUtilisationRouteImport } from './routes/conditions-d-utilisation'
 import { Route as ConditionsDutilisationRouteImport } from './routes/conditions-dutilisation'
+import { Route as ConseillerEmballageRouteImport } from './routes/conseiller-emballage'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DemandeDeDevisRouteImport } from './routes/demande-de-devis'
 import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
@@ -54,6 +55,11 @@ const ConditionsDUtilisationRoute = ConditionsDUtilisationRouteImport.update({
 const ConditionsDutilisationRoute = ConditionsDutilisationRouteImport.update({
   id: '/conditions-dutilisation',
   path: '/conditions-dutilisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConseillerEmballageRoute = ConseillerEmballageRouteImport.update({
+  id: '/conseiller-emballage',
+  path: '/conseiller-emballage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
   '/conditions-dutilisation': typeof ConditionsDutilisationRoute
+  '/conseiller-emballage': typeof ConseillerEmballageRoute
   '/contact': typeof ContactRoute
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
   '/conditions-dutilisation': typeof ConditionsDutilisationRoute
+  '/conseiller-emballage': typeof ConseillerEmballageRoute
   '/contact': typeof ContactRoute
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/conditions-d-utilisation': typeof ConditionsDUtilisationRoute
   '/conditions-dutilisation': typeof ConditionsDutilisationRoute
+  '/conseiller-emballage': typeof ConseillerEmballageRoute
   '/contact': typeof ContactRoute
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/conditions-d-utilisation'
     | '/conditions-dutilisation'
+    | '/conseiller-emballage'
     | '/contact'
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/conditions-d-utilisation'
     | '/conditions-dutilisation'
+    | '/conseiller-emballage'
     | '/contact'
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/conditions-d-utilisation'
     | '/conditions-dutilisation'
+    | '/conseiller-emballage'
     | '/contact'
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ConditionsDUtilisationRoute: typeof ConditionsDUtilisationRoute
   ConditionsDutilisationRoute: typeof ConditionsDutilisationRoute
+  ConseillerEmballageRoute: typeof ConseillerEmballageRoute
   ContactRoute: typeof ContactRoute
   DemandeDeDevisRoute: typeof DemandeDeDevisRoute
   PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
@@ -288,6 +301,13 @@ declare module '@tanstack/react-router' {
       path: '/conditions-dutilisation'
       fullPath: '/conditions-dutilisation'
       preLoaderRoute: typeof ConditionsDutilisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conseiller-emballage': {
+      id: '/conseiller-emballage'
+      path: '/conseiller-emballage'
+      fullPath: '/conseiller-emballage'
+      preLoaderRoute: typeof ConseillerEmballageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -388,6 +408,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ConditionsDUtilisationRoute: ConditionsDUtilisationRoute,
   ConditionsDutilisationRoute: ConditionsDutilisationRoute,
+  ConseillerEmballageRoute: ConseillerEmballageRoute,
   ContactRoute: ContactRoute,
   DemandeDeDevisRoute: DemandeDeDevisRoute,
   PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
