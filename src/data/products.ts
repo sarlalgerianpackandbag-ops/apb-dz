@@ -105,8 +105,21 @@ export const products: Product[] = [
     applications: [
       { title: "Industrie alimentaire", text: "Les sacs tissés BOPP sont largement utilisés dans l'industrie alimentaire pour l'emballage de produits tels que les snacks, les céréales, les fruits secs, les légumes, etc. Leur clarté optique permet de mettre en valeur les produits et de fournir une barrière efficace contre l'humidité, la graisse et les contaminants, préservant ainsi la qualité et la fraîcheur des aliments." },
       { title: "Secteur de la mode et du textile", text: "Les sacs tissés BOPP sont également utilisés dans l'industrie de la mode et du textile pour l'emballage de vêtements, de chaussures, d'accessoires, etc. Leur aspect esthétique attrayant et leur capacité à afficher des impressions de haute qualité en font un choix populaire pour les marques qui souhaitent présenter leurs produits de manière élégante." },
-      // « Produits chimiques et industriels » : texte incomplet reçu — à ajouter.
+      { title: "Produits chimiques et industriels", text: "Les sacs tissés BOPP conviennent à l'emballage de produits d'entretien ou industriels grâce à leur résistance à la déchirure, à la perforation et aux fuites." },
+      { title: "Horticulture et agriculture", text: "Les sacs tissés BOPP servent à l'emballage de fleurs, de plantes en pot et de bulbes, en alliant visibilité et protection." },
     ],
+    advantagesTitle: "Avantages des sacs tissés BOPP",
+    advantages: [
+      { title: "Résistance supérieure", text: "le processus d'orientation biaxiale confère aux sacs tissés BOPP une résistance et une durabilité exceptionnelles." },
+      { title: "Haute qualité d'impression", text: "les sacs tissés BOPP permettent des impressions de haute qualité qui mettent en valeur vos produits et votre marque." },
+      { title: "Barrière efficace", text: "les sacs tissés BOPP offrent une barrière efficace contre l'humidité, la graisse et les contaminants." },
+      { title: "Légers", text: "les sacs tissés BOPP sont légers, ce qui les rend faciles à transporter et à manipuler." },
+      { title: "Polyvalence", text: "les sacs tissés BOPP conviennent à de nombreuses applications, de l'alimentaire à l'industrie en passant par l'horticulture." },
+      { title: "Personnalisables", text: "les sacs tissés BOPP peuvent être personnalisés avec des logos, des images et des textes pour la promotion de la marque." },
+      { title: "Économiques", text: "les sacs tissés BOPP offrent un excellent rapport qualité-prix." },
+    ],
+    specs: ppSpecs,
+    dimensions: bagDimensions,
   },
   {
     slug: "toiles-tissees",
@@ -116,7 +129,25 @@ export const products: Product[] = [
     summary: "Découvrez notre toile tissée en polypropylène, la solution idéale pour vos besoins de renforcement et de protection. Robuste et résistante, cette toile offre une durabilité exceptionnelle dans de nombreuses applications telles que les bâches, les sacs et les revêtements. Faites confiance à notre toile tissée en polypropylène pour une solution fiable et polyvalente.",
     image: "https://i0.wp.com/apb-dz.com/wp-content/uploads/2023/05/OIP-4.jpg",
     imageAlt: "Toile tissée en polypropylène fabriquée par Algerian Pack & Bag",
-    // Intro dédiée non reçue : la description courte est utilisée en attendant.
-    intro: "Découvrez notre toile tissée en polypropylène, la solution idéale pour vos besoins de renforcement et de protection. Robuste et résistante, cette toile offre une durabilité exceptionnelle dans de nombreuses applications telles que les bâches, les sacs et les revêtements. Faites confiance à notre toile tissée en polypropylène pour une solution fiable et polyvalente.",
+    intro: "Les toiles tissées en polypropylène sont des matériaux d'emballage fabriqués à partir de fibres de polypropylène tissées ensemble pour former une structure solide. Elles offrent une résistance et une durabilité exceptionnelles, les rendant idéales pour une variété d'applications d'emballage.",
+    applications: [
+      { title: "Sacs d'emballage", text: "les toiles tissées en polypropylène servent à la fabrication de sacs réutilisables à forte capacité de charge, pour remplacer le plastique à usage unique." },
+      { title: "Bâches et couvertures", text: "les toiles tissées en polypropylène offrent une protection tout temps pour l'agriculture, les chantiers et le transport." },
+      { title: "Revêtements industriels", text: "les toiles tissées en polypropylène protègent contre l'abrasion et les produits chimiques, notamment dans les secteurs pétrochimique et minier." },
+    ],
+    advantagesTitle: "Avantages des toiles tissées en polypropylène",
+    advantages: [
+      { title: "Résistance et durabilité", text: "les toiles tissées en polypropylène offrent une résistance et une durabilité exceptionnelles." },
+      { title: "Légèreté", text: "les toiles tissées en polypropylène sont légères et faciles à manipuler." },
+      { title: "Imperméabilité", text: "les toiles tissées en polypropylène résistent à l'eau et protègent les produits de l'humidité." },
+      { title: "Polyvalence", text: "les toiles tissées en polypropylène conviennent à une grande variété d'applications d'emballage et de protection." },
+    ],
+    specs: [
+      ["Largeur de la toile", "1 m, 1,5 m et 2 m"],
+      ["Impression", "1 à 4 couleurs"],
+      ["Densité de la toile (g/m2)", "100"],
+      ["Couleur de la toile", "Oui / Non"],
+      ["Traitement UV", "Oui (durabilité de 1 à 4 ans)"],
+    ],
   },
 ];
