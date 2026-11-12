@@ -105,8 +105,21 @@ export const products: Product[] = [
     applications: [
       { title: "Industrie alimentaire", text: "Les sacs tissés BOPP sont largement utilisés dans l'industrie alimentaire pour l'emballage de produits tels que les snacks, les céréales, les fruits secs, les légumes, etc. Leur clarté optique permet de mettre en valeur les produits et de fournir une barrière efficace contre l'humidité, la graisse et les contaminants, préservant ainsi la qualité et la fraîcheur des aliments." },
       { title: "Secteur de la mode et du textile", text: "Les sacs tissés BOPP sont également utilisés dans l'industrie de la mode et du textile pour l'emballage de vêtements, de chaussures, d'accessoires, etc. Leur aspect esthétique attrayant et leur capacité à afficher des impressions de haute qualité en font un choix populaire pour les marques qui souhaitent présenter leurs produits de manière élégante." },
-      // « Produits chimiques et industriels » : texte incomplet reçu — à ajouter.
+      { title: "Produits chimiques et industriels", text: "Les sacs tissés BOPP conviennent à l'emballage de produits d'entretien ou industriels grâce à leur résistance à la déchirure, à la perforation et aux fuites." },
+      { title: "Horticulture et agriculture", text: "Les sacs tissés BOPP servent à l'emballage de fleurs, de plantes en pot et de bulbes, en alliant visibilité et protection." },
     ],
+    advantagesTitle: "Avantages des sacs tissés BOPP",
+    advantages: [
+      { title: "Résistance supérieure", text: "le processus d'orientation biaxiale confère aux sacs tissés BOPP une résistance et une durabilité exceptionnelles." },
+      { title: "Haute qualité d'impression", text: "les sacs tissés BOPP permettent des impressions de haute qualité qui mettent en valeur vos produits et votre marque." },
+      { title: "Barrière efficace", text: "les sacs tissés BOPP offrent une barrière efficace contre l'humidité, la graisse et les contaminants." },
+      { title: "Légers", text: "les sacs tissés BOPP sont légers, ce qui les rend faciles à transporter et à manipuler." },
+      { title: "Polyvalence", text: "les sacs tissés BOPP conviennent à de nombreuses applications, de l'alimentaire à l'industrie en passant par l'horticulture." },
+      { title: "Personnalisables", text: "les sacs tissés BOPP peuvent être personnalisés avec des logos, des images et des textes pour la promotion de la marque." },
+      { title: "Économiques", text: "les sacs tissés BOPP offrent un excellent rapport qualité-prix." },
+    ],
+    specs: ppSpecs,
+    dimensions: bagDimensions,
   },
   {
     slug: "toiles-tissees",
