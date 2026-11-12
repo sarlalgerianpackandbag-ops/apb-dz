@@ -129,7 +129,25 @@ export const products: Product[] = [
     summary: "Découvrez notre toile tissée en polypropylène, la solution idéale pour vos besoins de renforcement et de protection. Robuste et résistante, cette toile offre une durabilité exceptionnelle dans de nombreuses applications telles que les bâches, les sacs et les revêtements. Faites confiance à notre toile tissée en polypropylène pour une solution fiable et polyvalente.",
     image: "https://i0.wp.com/apb-dz.com/wp-content/uploads/2023/05/OIP-4.jpg",
     imageAlt: "Toile tissée en polypropylène fabriquée par Algerian Pack & Bag",
-    // Intro dédiée non reçue : la description courte est utilisée en attendant.
-    intro: "Découvrez notre toile tissée en polypropylène, la solution idéale pour vos besoins de renforcement et de protection. Robuste et résistante, cette toile offre une durabilité exceptionnelle dans de nombreuses applications telles que les bâches, les sacs et les revêtements. Faites confiance à notre toile tissée en polypropylène pour une solution fiable et polyvalente.",
+    intro: "Les toiles tissées en polypropylène sont des matériaux d'emballage fabriqués à partir de fibres de polypropylène tissées ensemble pour former une structure solide. Elles offrent une résistance et une durabilité exceptionnelles, les rendant idéales pour une variété d'applications d'emballage.",
+    applications: [
+      { title: "Sacs d'emballage", text: "les toiles tissées en polypropylène servent à la fabrication de sacs réutilisables à forte capacité de charge, pour remplacer le plastique à usage unique." },
+      { title: "Bâches et couvertures", text: "les toiles tissées en polypropylène offrent une protection tout temps pour l'agriculture, les chantiers et le transport." },
+      { title: "Revêtements industriels", text: "les toiles tissées en polypropylène protègent contre l'abrasion et les produits chimiques, notamment dans les secteurs pétrochimique et minier." },
+    ],
+    advantagesTitle: "Avantages des toiles tissées en polypropylène",
+    advantages: [
+      { title: "Résistance et durabilité", text: "les toiles tissées en polypropylène offrent une résistance et une durabilité exceptionnelles." },
+      { title: "Légèreté", text: "les toiles tissées en polypropylène sont légères et faciles à manipuler." },
+      { title: "Imperméabilité", text: "les toiles tissées en polypropylène résistent à l'eau et protègent les produits de l'humidité." },
+      { title: "Polyvalence", text: "les toiles tissées en polypropylène conviennent à une grande variété d'applications d'emballage et de protection." },
+    ],
+    specs: [
+      ["Largeur de la toile", "1 m, 1,5 m et 2 m"],
+      ["Impression", "1 à 4 couleurs"],
+      ["Densité de la toile (g/m2)", "100"],
+      ["Couleur de la toile", "Oui / Non"],
+      ["Traitement UV", "Oui (durabilité de 1 à 4 ans)"],
+    ],
   },
 ];
