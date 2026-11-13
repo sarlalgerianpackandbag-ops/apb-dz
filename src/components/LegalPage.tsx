@@ -9,7 +9,7 @@ export function LegalPage({ title, sections }: { title: string; sections: LegalS
         {sections.map((s) => (
           <section key={s.title} className="mb-10">
             <h2 className="text-2xl font-bold">{s.title}</h2>
-            {s.paragraphs.map((p, i) => <p key={i} className="mt-3 leading-relaxed text-muted-foreground">{p}</p>)}
+            {s.paragraphs.map((p, i) => p.startsWith("### ") ? <h3 key={i} className="mt-6 text-lg font-semibold">{p.slice(4)}</h3> : <p key={i} className="mt-3 leading-relaxed text-muted-foreground">{p}</p>)}
           </section>
         ))}
       </article>
