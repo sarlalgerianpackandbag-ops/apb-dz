@@ -22,14 +22,14 @@ export const privacy: LegalSection[] = [
     ]
   },
   {
-    "title": "Respect du rgpd",
+    "title": "Respect du RGPD",
     "paragraphs": [
       "Aucun traitement de données personnelles n'est mis en œuvre par SARL ALGERIAN PACK & BAG s'il ne répond pas aux principes généraux du RGPD.",
       "Tout nouveau traitement, modification ou suppression d'un traitement existant sera porté à la connaissance des Clients par le biais d'une modification de la présente politique."
     ]
   },
   {
-    "title": "Base legale des traitements mis en œuvre",
+    "title": "Base légale des traitements mis en œuvre",
     "paragraphs": [
       "Conformément à la législation applicable en matière de protection des données à caractère personnel, les traitements de données à caractère personnel mis en œuvre par SARL ALGERIAN PACK & BAG s'appuient sur une base légale.",
       "SARL ALGERIAN PACK & BAG procède au traitement des données personnelles du Client sous réserve que ce dernier :",
