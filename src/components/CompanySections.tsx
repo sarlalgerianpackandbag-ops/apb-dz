@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import v1 from "@/assets/val-integrite.jpg.asset.json";
 import v2 from "@/assets/val-excellence.jpg.asset.json";
 import v3 from "@/assets/val-responsabilite.jpg.asset.json";
@@ -26,22 +27,103 @@ const values = [
   { img: v5.url, title: "Respect", text: "Tous ceux qui travaillent pour Algerian Pack and Bag contribuent à son succès et doivent être traités avec dignité. Nous devons gérer leurs droits, leurs sécurités et leurs développements personnels avec rigueur et priorité." },
 ];
 
+/** Nombre de cadres visibles : 3 en grand, 2 en tablette, 1 en mobile. */
+function usePerView() {
+  const [n, setN] = useState(3);
+  useEffect(() => {
+    const lg = window.matchMedia("(min-width: 1024px)");
+    const sm = window.matchMedia("(min-width: 640px)");
+    const update = () => setN(lg.matches ? 3 : sm.matches ? 2 : 1);
+    update();
+    lg.addEventListener("change", update);
+    sm.addEventListener("change", update);
+    return () => {
+      lg.removeEventListener("change", update);
+      sm.removeEventListener("change", update);
+    };
+  }, []);
+  return n;
+}
+
 export function ValuesSection({ id }: { id?: string }) {
+  const perView = usePerView();
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const max = Math.max(0, values.length - perView);
+  const go = (d: number) => setI((x) => (x + d < 0 ? max : x + d > max ? 0 : x + d));
+
+  useEffect(() => {
+    setI((x) => Math.min(x, max));
+  }, [max]);
+
+  useEffect(() => {
+    if (paused || max === 0) return;
+    const t = setInterval(() => setI((x) => (x >= max ? 0 : x + 1)), 5000);
+    return () => clearInterval(t);
+  }, [paused, max]);
+
   return (
     <section id={id} className="scroll-mt-24 bg-secondary py-20 md:py-28">
       <div className="container-apb">
-        <SectionHead eyebrow="Engagements" title="Nos valeurs" />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-          {values.map((v, i) => (
-            <Reveal key={v.title} delay={(i % 3) * 100} className={`overflow-hidden rounded-xl bg-card shadow-soft lg:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`}>
-              <img src={v.img} alt={v.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
-              <div className="p-6">
-                <h3 className="text-lg font-semibold">{v.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead eyebrow="Engagements" title="Nos valeurs" />
+          <div className="flex gap-3">
+            <button onClick={() => go(-1)} aria-label="Valeur précédente" className="grid h-11 w-11 place-items-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button onClick={() => go(1)} aria-label="Valeur suivante" className="grid h-11 w-11 place-items-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
+
+        <Reveal className="mt-12" >
+          <div
+            role="region"
+            aria-roledescription="carrousel"
+            aria-label="Nos valeurs"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+          >
+            <div className="-mx-3 flex overflow-hidden">
+              <div
+                className="flex w-full transition-transform duration-700 ease-out"
+                style={{ transform: `translateX(-${i * (100 / perView)}%)` }}
+              >
+                {values.map((v, k) => (
+                  <div
+                    key={v.title}
+                    className="shrink-0 px-3"
+                    style={{ width: `${100 / perView}%` }}
+                    aria-hidden={k < i || k >= i + perView}
+                  >
+                    <article className="flex h-full flex-col overflow-hidden rounded-xl bg-card shadow-soft">
+                      <img src={v.img} alt={v.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                      <div className="flex flex-1 flex-col p-6">
+                        <h3 className="text-lg font-semibold">{v.title}</h3>
+                        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
+                      </div>
+                    </article>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 flex items-center justify-center gap-2">
+              {Array.from({ length: max + 1 }, (_, k) => (
+                <button
+                  key={k}
+                  onClick={() => setI(k)}
+                  aria-label={`Afficher les valeurs à partir de ${values[k]?.title ?? ""}`}
+                  aria-current={k === i}
+                  className={`h-1.5 rounded-full transition-all ${k === i ? "w-8 bg-primary" : "w-4 bg-border hover:bg-muted-foreground"}`}
+                />
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
