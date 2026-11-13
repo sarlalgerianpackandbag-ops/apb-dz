@@ -114,3 +114,19 @@
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* Animations sobres supplémentaires */
+@keyframes enter-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.enter { animation: enter-up .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-zoom { animation: hero-zoom 14s ease-out both; }
+.rounded-xl.shadow-soft:not(.reveal), .reveal.is-visible.rounded-xl.shadow-soft { transition: opacity .7s ease, transform .35s ease, box-shadow .35s ease; }
+.rounded-xl.shadow-soft:hover { transform: translateY(-6px); box-shadow: 0 2px 4px oklch(0.2 0.03 255 / 6%), 0 24px 48px -16px oklch(0.2 0.03 255 / 28%); }
+.rounded-xl.shadow-soft img { transition: transform .6s ease; }
+.rounded-xl.shadow-soft:hover img { transform: scale(1.05); }
+.rounded-xl.shadow-soft svg { transition: transform .35s ease; }
+.rounded-xl.shadow-soft:hover svg { transform: scale(1.12) rotate(-4deg); }
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, oklch(1 0 0 / 28%) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s ease; }
+.btn-primary:hover::after { transform: translateX(120%); }
+@media (prefers-reduced-motion: reduce) { .enter, .hero-zoom { animation: none; } .rounded-xl.shadow-soft:hover, .rounded-xl.shadow-soft:hover img, .rounded-xl.shadow-soft:hover svg { transform: none; } }
