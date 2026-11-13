@@ -27,16 +27,16 @@ function Index() {
     <>
       {/* HERO */}
       <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-ink-foreground">
-        <img src={hero} alt="Métiers à tisser circulaires et bobines de toile polypropylène dans l'usine" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={hero} alt="Métiers à tisser circulaires et bobines de toile polypropylène dans l'usine" width={1920} height={1088} className="hero-zoom absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="container-apb relative pb-12 pt-32 md:pb-16">
-          <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">Votre Partenaire de Confiance pour un Emballage de Qualité en Algérie</h1>
-          <p className="mt-6 max-w-2xl text-lg text-ink-muted md:text-xl">Découvrez nos solutions d'emballage durables et personnalisables pour tous vos besoins</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <h1 className="enter max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">Votre Partenaire de Confiance pour un Emballage de Qualité en Algérie</h1>
+          <p style={{ animationDelay: "150ms" }} className="enter mt-6 max-w-2xl text-lg text-ink-muted md:text-xl">Découvrez nos solutions d'emballage durables et personnalisables pour tous vos besoins</p>
+          <div style={{ animationDelay: "300ms" }} className="enter mt-8 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-primary">Contactez-nous</Link>
             <Link to="/produits" className="btn-outline text-ink-foreground">Découvrez nos produits</Link>
           </div>
-          <ul className="mt-14 grid gap-4 border-t border-ink-line pt-6 text-sm sm:grid-cols-3">
+          <ul style={{ animationDelay: "450ms" }} className="enter mt-14 grid gap-4 border-t border-ink-line pt-6 text-sm sm:grid-cols-3">
             {[[BadgeCheck, "Plus de 15 ans d'expérience"], [Factory, "Jusqu'à 12 millions de sacs / an"], [Truck, "Livraison sur site dans toute l'Algérie"]].map(([Icon, t]) => {
               const I = Icon as typeof Truck;
               return <li key={t as string} className="flex items-center gap-3"><I className="h-5 w-5 shrink-0 text-primary" />{t as string}</li>;
