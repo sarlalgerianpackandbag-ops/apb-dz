@@ -120,7 +120,7 @@
 @keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 .enter { animation: enter-up .9s cubic-bezier(.2,.7,.2,1) both; }
 .hero-zoom { animation: hero-zoom 14s ease-out both; }
-.reveal.is-visible.shadow-soft, .shadow-soft.lift, a.shadow-soft { transition: opacity .7s ease, transform .35s ease, box-shadow .35s ease; }
+.rounded-xl.shadow-soft:not(.reveal), .reveal.is-visible.rounded-xl.shadow-soft { transition: opacity .7s ease, transform .35s ease, box-shadow .35s ease; }
 .rounded-xl.shadow-soft:hover { transform: translateY(-6px); box-shadow: 0 2px 4px oklch(0.2 0.03 255 / 6%), 0 24px 48px -16px oklch(0.2 0.03 255 / 28%); }
 .rounded-xl.shadow-soft img { transition: transform .6s ease; }
 .rounded-xl.shadow-soft:hover img { transform: scale(1.05); }
