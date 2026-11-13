@@ -175,10 +175,68 @@ export const privacy: LegalSection[] = [
 ];
 
 export const terms: LegalSection[] = [
-  { title: "Objet", paragraphs: ["Les présentes conditions encadrent l'utilisation du site d'Algerian Pack and Bag (APB). En naviguant sur le site, vous les acceptez."] },
-  { title: "Contenu du site", paragraphs: ["Les informations publiées (produits, caractéristiques, services) sont fournies à titre indicatif et peuvent évoluer sans préavis. Seul un devis écrit d'APB engage l'entreprise."] },
-  { title: "Propriété intellectuelle", paragraphs: ["Les textes, logos, photos et éléments graphiques du site sont la propriété d'APB. Toute reproduction sans autorisation écrite préalable est interdite."] },
-  { title: "Responsabilité", paragraphs: ["APB s'efforce d'assurer l'exactitude des informations publiées mais ne peut garantir l'absence d'erreurs ni la disponibilité permanente du site."] },
-  { title: "Liens externes", paragraphs: ["Le site peut contenir des liens vers des sites tiers (YouTube, LinkedIn, WhatsApp). APB n'est pas responsable de leur contenu."] },
-  { title: "Droit applicable", paragraphs: ["Les présentes conditions sont régies par le droit algérien. Pour toute question : contact@apb-dz.com."] },
+  {
+    title: "1. Acceptation des termes",
+    paragraphs: [
+      "Merci de lire attentivement les présents Termes et Conditions avant d'utiliser le présent site web et les services offerts par Algerian Pack and Bag (« Société »). En naviguant sur le site web de la Société et/ou en utilisant les services proposés, vous reconnaissez que vous avez lu, compris et consentez à respecter les termes et conditions ci-dessous.",
+    ],
+  },
+  {
+    title: "2. Modifications des Termes",
+    paragraphs: [
+      "Nous nous réservons le droit d'apporter des modifications aux présents Termes et Conditions à tout moment en leur indiquant la date de modification dans le pied de page de cette page web. Vous acceptez de vous conformer et vous êtes lié par les modifications faites. Veuillez vous référer à cette page web de temps en temps pour connaître les modifications des termes et conditions.",
+    ],
+  },
+  {
+    title: "3. Droit d'utiliser le site web",
+    paragraphs: [
+      "Nous vous accordons une licence limitée, non exclusive et non transférable pour accéder à ce site web et à son contenu et de l'utiliser uniquement pour votre usage personnel et non commercial. Sauf si vous obtenez notre autorisation, il est strictement interdit de copier, télécharger, modifier, reproduire, redistribuer, transmettre, afficher, vendre, publier ou communiquer de quelque manière que ce soit tout contenu de ce site pour un usage commercial ou public sans avoir obtenu l'autorisation préalable et écrite de la Société.",
+      "### 3.1. Conditions d'utilisation additionnelles",
+      "Toutes les offres et promotions disponibles par le biais du Site sont uniquement valables pour les résidents légaux de l'Algérie. Les utilisateurs doivent avoir atteint l'âge légal pour la vente, l'utilisation et la consommation des produits et services payants qui sont vendus par le biais du Site.",
+    ],
+  },
+  {
+    title: "4. Contenu du site web",
+    paragraphs: [
+      "Le contenu du site web est protégé par le copyright, la marque et les autres lois des États-Unis et des autres pays. Tous les droits d'auteur et autres droits de propriété intellectuelle afférents au contenu sont réservés par la Société et/ou par d'autres propriétaires de droits. La collecte, l'utilisation, la modification, la copie, la publication, la transmission, la redistribution, la présentation ou la distribution du contenu du site web ou la création de produits dérivés à partir du Contenu du Site est interdite sauf autorisation préalable de la Société et sous réserve des conditions d'utilisation en vigueur.",
+    ],
+  },
+  {
+    title: "5. Contenu fourni par l'utilisateur",
+    paragraphs: [
+      "Tout contenu, y compris les commentaires, mises à jour et suggestions que vous postez sur ce site web (« Contenu de l'utilisateur ») est soumis à un Contrat de licence d'utilisateur final. En postant du contenu sur le site, vous accordez à notre société une licence mondiale, irrévocable, non exclusive, gratuite, perpétuelle, d'utilisation publique, d'utilisation commerciale et de diffusion de contenu, d'exploitation, de traduction, de modification et de création de travaux dérivés du Contenu de l'utilisateur. Vous reconnaissez et acceptez que votre Contenu de l'utilisateur sera affiché sur le site et peut être accessible à toute personne qui a accès à ce site.",
+      "Vous ne devrez soumettre aucun Contenu de l'utilisateur qui contient des logiciels, codes, fichiers, scripts, agents, virus informatiques ou autres matières nuisibles ou destructrices.",
+      "Vous reconnaissez et acceptez que notre société peut, à sa seule discrétion, supprimer ou relocaliser tout Contenu de l'utilisateur qui est en infraction avec les présentes Conditions d'utilisation ou qui est raisonnablement considéré comme étant inapproprié.",
+    ],
+  },
+  {
+    title: "6. Liens vers des sites Web tiers",
+    paragraphs: [
+      "Le site web peut contenir des liens vers des sites de tiers qui ne sont pas contrôlés par la Société. La Société n'est pas responsable du contenu ni des liens présents sur ces sites web tiers et ne contrôle pas le contenu ou les liens présents sur ces sites. Vous reconnaissez que la Société n'est pas responsable de l'exactitude, de la fiabilité, de la mise à jour ou de l'exhaustivité de tout contenu associé à des sites tiers et que la Société ne sera pas responsable des actes ou omissions d'un site tiers lié. Les liens vers des sites tiers ne constituent pas une approbation par la Société de ces sites ou de leurs produits ou services.",
+    ],
+  },
+  {
+    title: "7. Politique de confidentialité",
+    paragraphs: [
+      "Algerian Pack and Bag respecte votre vie privée. Veuillez consulter notre Politique de confidentialité pour comprendre comment nous recueillons, utilisons et divulguons vos informations personnelles.",
+    ],
+  },
+  {
+    title: "8. Loi applicable et litiges",
+    paragraphs: [
+      "Ces termes et conditions sont régis et interprétés conformément aux lois de l'État algérien et aux règles et procédures régissant les tribunaux situés en Algérie, sans tenir compte des principes de conflits de lois.",
+    ],
+  },
+  {
+    title: "9. Divers",
+    paragraphs: [
+      "Les présents Termes et Conditions, y compris toutes les politiques et liens supplémentaires inclus dans le Site Web par référence, constituent l'accord complet et exclusif entre vous et la Société et régissent votre utilisation du Site Web et des services fournis par la Société et remplacent tous les accords antérieurs ou contemporains, communications et propositions, qu'ils soient électroniques, oraux ou écrits. Si une quelconque disposition des présents Termes et Conditions est tenue pour invalide par un tribunal compétent, les parties conviennent néanmoins que le tribunal devrait s'efforcer de donner effet à la volonté des parties en matière de disposition invalide, étant donné le contenu et le but des présents Termes et Conditions et, en tout état de cause, les autres dispositions des présents Termes et Conditions demeureront en vigueur.",
+    ],
+  },
+  {
+    title: "10. Contactez-nous",
+    paragraphs: [
+      "Si vous avez des questions sur ces Termes et Conditions, veuillez nous contacter en envoyant un courriel à contact@apb-dz.com.",
+    ],
+  },
 ];
