@@ -15,24 +15,6 @@ export const Route = createFileRoute("/a-propos")({
   component: About,
 });
 
-function Gauge({ value, label, size = 120 }: { value: number; label: string; size?: number }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
-  const r = 52, c = 2 * Math.PI * r;
-  return (
-    <div ref={ref} className="flex flex-col items-center text-center">
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden>
-          <circle cx="60" cy="60" r={r} fill="none" strokeWidth="8" className="stroke-border" />
-          <circle cx="60" cy="60" r={r} fill="none" strokeWidth="8" strokeLinecap="round" className="stroke-primary transition-[stroke-dashoffset] duration-[1600ms] ease-out"
-            strokeDasharray={c} strokeDashoffset={inView ? c * (1 - value / 100) : c} />
-        </svg>
-        <span className="absolute inset-0 grid place-items-center font-display text-2xl font-bold">{value} %</span>
-      </div>
-      <p className="mt-3 max-w-[10rem] text-sm font-medium text-muted-foreground">{label}</p>
-    </div>
-  );
-}
-
 const reasons = [
   { Icon: BadgeCheck, title: "Qualité et longévité du produit", text: "Une qualité irréprochable de nos produits" },
   { Icon: Award, title: "Expérience et savoir-faire", text: "Une expérience de plus de quinze ans dans le secteur de l'emballage" },
