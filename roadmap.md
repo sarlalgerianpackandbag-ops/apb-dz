@@ -1,10 +1,11 @@
 # Roadmap
 
 ## En cours
-- [ ] Reprendre le contenu des pages Services depuis www.apb-dz.com (textes mot pour mot, rien d'inventé)
+(aucune)
 
 ## Fait
 - [x] Conditions d'utilisation reprises depuis apb-dz.com (10 sections, verbatim)
+- [x] Pages Services reprises depuis apb-dz.com : index (blocs Conseil + Vision 3 cartes) et 4 sous-pages (intro, jauge, textes, puces, bloc Démarche)
 
 ## En attente (côté client)
 - Photo réelle de l'usine de Tipaza (remplacer le hero généré)
