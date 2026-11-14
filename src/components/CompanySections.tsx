@@ -5,8 +5,26 @@ import v2 from "@/assets/val-excellence.jpg.asset.json";
 import v3 from "@/assets/val-responsabilite.jpg.asset.json";
 import v4 from "@/assets/val-collaboration.jpg.asset.json";
 import v5 from "@/assets/val-respect.jpg.asset.json";
-import { Counter, Reveal } from "@/components/Reveal";
+import { Counter, Reveal, useInView } from "@/components/Reveal";
 import { stats } from "@/lib/site";
+
+export function Gauge({ value, label, size = 120 }: { value: number; label: string; size?: number }) {
+  const { ref, inView } = useInView<HTMLDivElement>();
+  const r = 52, c = 2 * Math.PI * r;
+  return (
+    <div ref={ref} className="flex flex-col items-center text-center">
+      <div className="relative" style={{ width: size, height: size }}>
+        <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden>
+          <circle cx="60" cy="60" r={r} fill="none" strokeWidth="8" className="stroke-border" />
+          <circle cx="60" cy="60" r={r} fill="none" strokeWidth="8" strokeLinecap="round" className="stroke-primary transition-[stroke-dashoffset] duration-[1600ms] ease-out"
+            strokeDasharray={c} strokeDashoffset={inView ? c * (1 - Math.min(value, 100) / 100) : c} />
+        </svg>
+        <span className="absolute inset-0 grid place-items-center font-display text-2xl font-bold">{value} %</span>
+      </div>
+      <p className="mt-3 max-w-[10rem] text-sm font-medium text-muted-foreground">{label}</p>
+    </div>
+  );
+}
 
 export function SectionHead({ eyebrow, title, sub, light, children }: { eyebrow?: string; title: string; sub?: string; light?: boolean; children?: ReactNode }) {
   return (
