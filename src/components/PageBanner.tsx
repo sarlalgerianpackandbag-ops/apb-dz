@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import hero from "@/assets/hero-factory.webp";
+import heroAsset from "@/assets/hero-usine.webp.asset.json";
 
 export type Crumb = { label: string; to?: string; params?: Record<string, string> };
 
@@ -28,7 +28,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 export function PageBanner({ eyebrow, title, sub, crumbs }: { eyebrow?: string; title: string; sub?: string; crumbs?: Crumb[] }) {
   return (
     <section className="relative overflow-hidden bg-ink pb-16 pt-32 text-ink-foreground">
-      <img src={hero} alt="" aria-hidden decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+      <img src={heroAsset.url} alt="" aria-hidden decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-30" />
       <div className="absolute inset-0 bg-hero-overlay" />
       <div className="container-apb relative">
         <Breadcrumbs items={crumbs ?? [{ label: title }]} />

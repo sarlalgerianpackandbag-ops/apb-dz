@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Award, BadgeCheck, Check, ChevronLeft, ChevronRight, Handshake, Layers, Plus, Quote, Truck, X, Zap } from "lucide-react";
-import hero from "@/assets/hero-factory.webp";
+import heroAsset from "@/assets/hero-usine.webp.asset.json";
 import { Reveal } from "@/components/Reveal";
 import { Gauge, SectionHead, StatsSection, ValuesSection } from "@/components/CompanySections";
 import { Breadcrumbs } from "@/components/PageBanner";
@@ -102,7 +102,7 @@ function About() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink pb-16 pt-36 text-ink-foreground">
-        <img src={hero} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30" />
+        <img src={heroAsset.url} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="container-apb relative">
           <Breadcrumbs items={[{ label: "À propos" }]} />
