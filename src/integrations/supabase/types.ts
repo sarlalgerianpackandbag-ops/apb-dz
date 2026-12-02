@@ -25,6 +25,7 @@ export type Database = {
           sujet: string
           telephone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date_souhaitee: string
@@ -58,6 +59,7 @@ export type Database = {
           societe: string | null
           telephone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -90,6 +92,7 @@ export type Database = {
           poste: string
           telephone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cv_path: string
@@ -121,6 +124,7 @@ export type Database = {
           old_value: string | null
           quote_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_email?: string | null
           actor_id?: string | null
@@ -167,6 +171,7 @@ export type Database = {
           telephone: string
           type_produit: string
         }
+        ComputedFields: never
         Insert: {
           capacite: string
           couleurs?: string | null
@@ -205,6 +210,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
