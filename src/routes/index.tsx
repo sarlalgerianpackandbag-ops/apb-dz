@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Clock, Factory, Handshake, Tag, Truck, Wrench, Compass, ShieldCheck } from "lucide-react";
-import hero from "@/assets/hero-factory.webp";
+import heroAsset from "@/assets/hero-usine.webp.asset.json";
 import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHead, StatsSection, ValuesSection } from "@/components/CompanySections";
@@ -27,7 +27,7 @@ function Index() {
     <>
       {/* HERO */}
       <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-ink-foreground">
-        <img src={hero} alt="Métiers à tisser circulaires et bobines de toile polypropylène dans l'usine" width={1920} height={1088} className="hero-zoom absolute inset-0 h-full w-full object-cover" />
+        <img src={heroAsset.url} alt="Sacs tissés en polypropylène imprimés, posés sur des palettes devant les métiers de l'usine" width={1727} height={1536} className="hero-zoom absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="container-apb relative pb-12 pt-32 md:pb-16">
           <h1 className="enter max-w-4xl text-4xl font-bold leading-[1.08] md:text-6xl">Votre Partenaire de Confiance pour un Emballage de Qualité en Algérie</h1>
