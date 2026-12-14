@@ -37,7 +37,7 @@ export function SectionHead({ eyebrow, title, sub, light, children }: { eyebrow?
   );
 }
 
-const values = [
+export const values = [
   { img: v1.url, title: "L'intégrité", text: "Nous agissons avec intégrité et respectons les normes éthiques afin de gagner et de conserver la confiance et le respect des clients, des actionnaires, des fournisseurs, des collègues, des partenaires et des communautés." },
   { img: v2.url, title: "Excellence", text: "Nous nous engageons à offrir des performances exceptionnelles dans tout ce que nous faisons. De plus, nous devons être sensés, professionnels, persévérants et travailler en équipe." },
   { img: v3.url, title: "Responsabilité", text: "Nous nous efforçons de cultiver une culture axée sur la responsabilité et la transparence. Cela implique de prendre des décisions et de les exécuter. Nous assumons la responsabilité de nos décisions et tenons nos engagements à tous les niveaux de l'entreprise." },

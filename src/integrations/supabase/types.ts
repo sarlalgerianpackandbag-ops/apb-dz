@@ -88,9 +88,16 @@ export type Database = {
           cv_path: string
           email: string
           id: string
+          lettre: string | null
+          linkedin: string | null
           nom: string
+          notes_internes: string | null
+          offer_id: string | null
           poste: string
+          prenom: string | null
+          statut: string
           telephone: string
+          wilaya: string | null
         }
         ComputedFields: never
         Insert: {
@@ -98,18 +105,101 @@ export type Database = {
           cv_path: string
           email: string
           id?: string
+          lettre?: string | null
+          linkedin?: string | null
           nom: string
+          notes_internes?: string | null
+          offer_id?: string | null
           poste: string
+          prenom?: string | null
+          statut?: string
           telephone: string
+          wilaya?: string | null
         }
         Update: {
           created_at?: string
           cv_path?: string
           email?: string
           id?: string
+          lettre?: string | null
+          linkedin?: string | null
           nom?: string
+          notes_internes?: string | null
+          offer_id?: string | null
           poste?: string
+          prenom?: string | null
+          statut?: string
           telephone?: string
+          wilaya?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_applications_offer_id_fkey"
+            columns: ["offer_id"]
+            isOneToOne: false
+            referencedRelation: "job_offers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_offers: {
+        Row: {
+          avantages: string
+          competences: string
+          created_at: string
+          date_limite: string | null
+          departement: string
+          description: string
+          extrait: string
+          id: string
+          lieu: string
+          missions: string
+          profil: string
+          published_at: string | null
+          slug: string
+          statut: string
+          titre: string
+          type_contrat: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avantages?: string
+          competences?: string
+          created_at?: string
+          date_limite?: string | null
+          departement: string
+          description?: string
+          extrait?: string
+          id?: string
+          lieu: string
+          missions?: string
+          profil?: string
+          published_at?: string | null
+          slug: string
+          statut?: string
+          titre: string
+          type_contrat: string
+          updated_at?: string
+        }
+        Update: {
+          avantages?: string
+          competences?: string
+          created_at?: string
+          date_limite?: string | null
+          departement?: string
+          description?: string
+          extrait?: string
+          id?: string
+          lieu?: string
+          missions?: string
+          profil?: string
+          published_at?: string | null
+          slug?: string
+          statut?: string
+          titre?: string
+          type_contrat?: string
+          updated_at?: string
         }
         Relationships: []
       }

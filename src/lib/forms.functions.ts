@@ -19,7 +19,6 @@ export const appointmentSchema = z.object({
   date_souhaitee: req(40).refine((v) => !Number.isNaN(Date.parse(v)) && Date.parse(v) > Date.now(), "Choisissez une date à venir"),
   sujet: req(1000), ...hp,
 });
-export const applicationSchema = z.object({ nom: req(100), email, telephone: phone, poste: req(150), ...hp });
 
 async function admin() {
   return (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -51,30 +50,6 @@ export const submitAppointment = createServerFn({ method: "POST" })
     const row = clean(data);
     row["date_souhaitee"] = new Date(data.date_souhaitee).toISOString();
     const { error } = await (await admin()).from("appointment_requests").insert(row as never);
-    if (error) { console.error(error); throw new Error("Envoi impossible"); }
-    return { ok: true };
-  });
-
-const CV_TYPES = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
-
-export const submitApplication = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => {
-    if (!(d instanceof FormData)) throw new Error("Données invalides");
-    const fields = applicationSchema.parse(Object.fromEntries(["nom", "email", "telephone", "poste", "website"].map((k) => [k, (d.get(k) as string | null) ?? undefined])));
-    const cv = d.get("cv");
-    if (!(cv instanceof File) || cv.size === 0) throw new Error("Joignez votre CV");
-    if (cv.size > 5 * 1024 * 1024) throw new Error("Le CV ne doit pas dépasser 5 Mo");
-    if (!CV_TYPES.includes(cv.type)) throw new Error("Format accepté : PDF, DOC ou DOCX");
-    return { ...fields, cv };
-  })
-  .handler(async ({ data }) => {
-    const sb = await admin();
-    const ext = data.cv.name.split(".").pop()?.toLowerCase().replace(/[^a-z]/g, "") || "pdf";
-    const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
-    const up = await sb.storage.from("candidatures").upload(path, data.cv, { contentType: data.cv.type });
-    if (up.error) { console.error(up.error); throw new Error("Envoi du CV impossible"); }
-    const { cv: _cv, ...rest } = data;
-    const { error } = await sb.from("job_applications").insert({ ...clean(rest), cv_path: path } as never);
     if (error) { console.error(error); throw new Error("Envoi impossible"); }
     return { ok: true };
   });

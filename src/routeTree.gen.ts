@@ -20,7 +20,6 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DemandeDeDevisRouteImport } from './routes/demande-de-devis'
 import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
 import { Route as PresseRouteImport } from './routes/presse'
-import { Route as RecrutementRouteImport } from './routes/recrutement'
 import { Route as ReservationRendezVousRouteImport } from './routes/reservation-rendez-vous'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ProduitsIndexRouteImport } from './routes/produits.index'
@@ -83,11 +82,6 @@ const PresseRoute = PresseRouteImport.update({
   path: '/presse',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RecrutementRoute = RecrutementRouteImport.update({
-  id: '/recrutement',
-  path: '/recrutement',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ReservationRendezVousRoute = ReservationRendezVousRouteImport.update({
   id: '/reservation-rendez-vous',
   path: '/reservation-rendez-vous',
@@ -130,7 +124,6 @@ export interface FileRoutesByFullPath {
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/presse': typeof PresseRoute
-  '/recrutement': typeof RecrutementRoute
   '/reservation-rendez-vous': typeof ReservationRendezVousRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/produits/$slug': typeof ProduitsSlugRoute
@@ -149,7 +142,6 @@ export interface FileRoutesByTo {
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/presse': typeof PresseRoute
-  '/recrutement': typeof RecrutementRoute
   '/reservation-rendez-vous': typeof ReservationRendezVousRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/produits/$slug': typeof ProduitsSlugRoute
@@ -170,7 +162,6 @@ export interface FileRoutesById {
   '/demande-de-devis': typeof DemandeDeDevisRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/presse': typeof PresseRoute
-  '/recrutement': typeof RecrutementRoute
   '/reservation-rendez-vous': typeof ReservationRendezVousRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/produits/$slug': typeof ProduitsSlugRoute
@@ -191,7 +182,6 @@ export interface FileRouteTypes {
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
     | '/presse'
-    | '/recrutement'
     | '/reservation-rendez-vous'
     | '/admin'
     | '/produits/$slug'
@@ -210,7 +200,6 @@ export interface FileRouteTypes {
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
     | '/presse'
-    | '/recrutement'
     | '/reservation-rendez-vous'
     | '/admin'
     | '/produits/$slug'
@@ -230,7 +219,6 @@ export interface FileRouteTypes {
     | '/demande-de-devis'
     | '/politique-de-confidentialite'
     | '/presse'
-    | '/recrutement'
     | '/reservation-rendez-vous'
     | '/_authenticated/admin'
     | '/produits/$slug'
@@ -251,7 +239,6 @@ export interface RootRouteChildren {
   DemandeDeDevisRoute: typeof DemandeDeDevisRoute
   PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
   PresseRoute: typeof PresseRoute
-  RecrutementRoute: typeof RecrutementRoute
   ReservationRendezVousRoute: typeof ReservationRendezVousRoute
   ProduitsSlugRoute: typeof ProduitsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -338,13 +325,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PresseRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/recrutement': {
-      id: '/recrutement'
-      path: '/recrutement'
-      fullPath: '/recrutement'
-      preLoaderRoute: typeof RecrutementRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reservation-rendez-vous': {
       id: '/reservation-rendez-vous'
       path: '/reservation-rendez-vous'
@@ -413,7 +393,6 @@ const rootRouteChildren: RootRouteChildren = {
   DemandeDeDevisRoute: DemandeDeDevisRoute,
   PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
   PresseRoute: PresseRoute,
-  RecrutementRoute: RecrutementRoute,
   ReservationRendezVousRoute: ReservationRendezVousRoute,
   ProduitsSlugRoute: ProduitsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
