@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Award, BadgeCheck, Check, ChevronLeft, ChevronRight, Handshake, Layers, Plus, Quote, Truck, X, Zap } from "lucide-react";
-import heroAsset from "@/assets/hero-usine.webp.asset.json";
+import heroAsset from "@/assets/fond-usine-sacs.jpg.asset.json";
 import { Reveal } from "@/components/Reveal";
 import { Gauge, SectionHead, StatsSection, ValuesSection } from "@/components/CompanySections";
 import { Breadcrumbs } from "@/components/PageBanner";

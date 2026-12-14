@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, Phone, FileText, Sparkles } from "lucide-react";
-import heroAsset from "@/assets/hero-usine.webp.asset.json";
+import heroAsset from "@/assets/fond-usine-sacs.jpg.asset.json";
 import { Breadcrumbs, type Crumb } from "@/components/PageBanner";
 import { Reveal } from "@/components/Reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -30,7 +30,7 @@ export function AppointmentLink({ service, label = "Prendre rendez-vous", classN
 export function ServiceHero({ crumbs, title, sub, service, primaryLabel }: { crumbs: Crumb[]; title: string; sub: string; service?: string; primaryLabel?: string }) {
   return (
     <section className="relative overflow-hidden bg-ink pb-14 pt-32 text-ink-foreground md:pb-20">
-      <img src={heroAsset.url} alt="" aria-hidden width={1920} height={1080} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+      <img src={heroAsset.url} alt="" aria-hidden width={864} height={768} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-30" />
       <div className="absolute inset-0 bg-hero-overlay" />
       <div className="container-apb relative">
         <Breadcrumbs items={crumbs} />

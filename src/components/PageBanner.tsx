@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import heroAsset from "@/assets/hero-usine.webp.asset.json";
+import heroAsset from "@/assets/fond-usine-sacs.jpg.asset.json";
 
 export type Crumb = { label: string; to?: string; params?: Record<string, string> };
 
