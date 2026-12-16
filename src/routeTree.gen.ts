@@ -24,8 +24,11 @@ import { Route as ReservationRendezVousRouteImport } from './routes/reservation-
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ProduitsIndexRouteImport } from './routes/produits.index'
 import { Route as ProduitsSlugRouteImport } from './routes/produits.$slug'
+import { Route as RecrutementIndexRouteImport } from './routes/recrutement.index'
+import { Route as RecrutementSlugRouteImport } from './routes/recrutement.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as AuthenticatedAdminRecrutementRouteImport } from './routes/_authenticated/admin_.recrutement'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -102,6 +105,16 @@ const ProduitsSlugRoute = ProduitsSlugRouteImport.update({
   path: '/produits/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecrutementIndexRoute = RecrutementIndexRouteImport.update({
+  id: '/recrutement/',
+  path: '/recrutement/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecrutementSlugRoute = RecrutementSlugRouteImport.update({
+  id: '/recrutement/$slug',
+  path: '/recrutement/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -112,6 +125,12 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRecrutementRoute =
+  AuthenticatedAdminRecrutementRouteImport.update({
+    id: '/admin_/recrutement',
+    path: '/admin/recrutement',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -127,9 +146,12 @@ export interface FileRoutesByFullPath {
   '/reservation-rendez-vous': typeof ReservationRendezVousRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/produits/$slug': typeof ProduitsSlugRoute
+  '/recrutement/$slug': typeof RecrutementSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/produits/': typeof ProduitsIndexRoute
+  '/recrutement/': typeof RecrutementIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/admin/recrutement': typeof AuthenticatedAdminRecrutementRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -145,9 +167,12 @@ export interface FileRoutesByTo {
   '/reservation-rendez-vous': typeof ReservationRendezVousRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/produits/$slug': typeof ProduitsSlugRoute
+  '/recrutement/$slug': typeof RecrutementSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/produits': typeof ProduitsIndexRoute
+  '/recrutement': typeof RecrutementIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/admin/recrutement': typeof AuthenticatedAdminRecrutementRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -165,9 +190,12 @@ export interface FileRoutesById {
   '/reservation-rendez-vous': typeof ReservationRendezVousRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/produits/$slug': typeof ProduitsSlugRoute
+  '/recrutement/$slug': typeof RecrutementSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/produits/': typeof ProduitsIndexRoute
+  '/recrutement/': typeof RecrutementIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/_authenticated/admin_/recrutement': typeof AuthenticatedAdminRecrutementRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -185,9 +213,12 @@ export interface FileRouteTypes {
     | '/reservation-rendez-vous'
     | '/admin'
     | '/produits/$slug'
+    | '/recrutement/$slug'
     | '/services/$slug'
     | '/produits/'
+    | '/recrutement/'
     | '/services/'
+    | '/admin/recrutement'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -203,9 +234,12 @@ export interface FileRouteTypes {
     | '/reservation-rendez-vous'
     | '/admin'
     | '/produits/$slug'
+    | '/recrutement/$slug'
     | '/services/$slug'
     | '/produits'
+    | '/recrutement'
     | '/services'
+    | '/admin/recrutement'
   id:
     | '__root__'
     | '/'
@@ -222,9 +256,12 @@ export interface FileRouteTypes {
     | '/reservation-rendez-vous'
     | '/_authenticated/admin'
     | '/produits/$slug'
+    | '/recrutement/$slug'
     | '/services/$slug'
     | '/produits/'
+    | '/recrutement/'
     | '/services/'
+    | '/_authenticated/admin_/recrutement'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -241,8 +278,10 @@ export interface RootRouteChildren {
   PresseRoute: typeof PresseRoute
   ReservationRendezVousRoute: typeof ReservationRendezVousRoute
   ProduitsSlugRoute: typeof ProduitsSlugRoute
+  RecrutementSlugRoute: typeof RecrutementSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ProduitsIndexRoute: typeof ProduitsIndexRoute
+  RecrutementIndexRoute: typeof RecrutementIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -353,6 +392,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProduitsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recrutement/': {
+      id: '/recrutement/'
+      path: '/recrutement'
+      fullPath: '/recrutement/'
+      preLoaderRoute: typeof RecrutementIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recrutement/$slug': {
+      id: '/recrutement/$slug'
+      path: '/recrutement/$slug'
+      fullPath: '/recrutement/$slug'
+      preLoaderRoute: typeof RecrutementSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -367,15 +420,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin_/recrutement': {
+      id: '/_authenticated/admin_/recrutement'
+      path: '/admin/recrutement'
+      fullPath: '/admin/recrutement'
+      preLoaderRoute: typeof AuthenticatedAdminRecrutementRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminRecrutementRoute: typeof AuthenticatedAdminRecrutementRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminRecrutementRoute: AuthenticatedAdminRecrutementRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -395,8 +457,10 @@ const rootRouteChildren: RootRouteChildren = {
   PresseRoute: PresseRoute,
   ReservationRendezVousRoute: ReservationRendezVousRoute,
   ProduitsSlugRoute: ProduitsSlugRoute,
+  RecrutementSlugRoute: RecrutementSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ProduitsIndexRoute: ProduitsIndexRoute,
+  RecrutementIndexRoute: RecrutementIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport

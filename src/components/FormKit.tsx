@@ -3,7 +3,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import type { ZodSchema } from "zod";
 
 type Errors = Record<string, string>;
-type Keys = "nom"|"societe"|"email"|"telephone"|"objet"|"message"|"type_produit"|"capacite"|"quantite"|"couleurs"|"date_souhaitee"|"sujet"|"poste";
+type Keys = "nom"|"prenom"|"societe"|"email"|"telephone"|"objet"|"message"|"type_produit"|"capacite"|"quantite"|"couleurs"|"date_souhaitee"|"sujet"|"poste"|"wilaya"|"lettre"|"linkedin"|"offer_id"|"consent"|"cv";
 export type FieldErrors = Partial<Record<Keys, string>>;
 
 export const inputCls = "w-full rounded-xl border border-input bg-card px-4 py-3 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30 aria-[invalid=true]:border-destructive";
