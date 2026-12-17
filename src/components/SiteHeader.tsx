@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png.asset.json";
 import logoColor from "@/assets/logo-color.png.asset.json";
 import { aboutLinks, products, services } from "@/lib/site";
+import { selectedService } from "@/lib/service-request";
 
 type Item = { label: string; to: string; children?: { label: string; to: string; hash?: string; params?: Record<string, string> }[] };
 
@@ -18,6 +19,7 @@ const nav: Item[] = [
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const service = pathname.startsWith("/services/") ? selectedService(pathname.split("/")[2]) : "";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -64,7 +66,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Link to="/reservation-rendez-vous" className="btn-primary hidden !py-2.5 sm:inline-flex">Prenez rendez-vous</Link>
+          <Link to="/reservation-rendez-vous" search={service ? { service } : {}} className="btn-primary hidden !py-2.5 sm:inline-flex">Prenez rendez-vous</Link>
           <button onClick={() => setOpen((o) => !o)} className={`rounded-lg p-2 lg:hidden ${solid ? "text-foreground" : "text-ink-foreground"}`} aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </button>
@@ -85,7 +87,7 @@ export function SiteHeader() {
                 )}
               </div>
             ))}
-            <Link to="/reservation-rendez-vous" className="btn-primary mt-4 w-full">Prenez rendez-vous</Link>
+            <Link to="/reservation-rendez-vous" search={service ? { service } : {}} className="btn-primary mt-4 w-full">Prenez rendez-vous</Link>
           </div>
         </nav>
       )}

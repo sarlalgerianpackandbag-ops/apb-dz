@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Linkedin, Mail, MapPin, MessageCircle, Phone, Youtube } from "lucide-react";
 import logoWhite from "@/assets/logo-white.png.asset.json";
 import { contact } from "@/lib/site";
+import { selectedService } from "@/lib/service-request";
 
 const links = [
   ["Accueil", "/"], ["À propos", "/a-propos"], ["Services", "/services"], ["Produits", "/produits"],
@@ -10,6 +11,9 @@ const links = [
 ] as const;
 
 export function SiteFooter() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const onServices = pathname === "/services" || pathname.startsWith("/services/");
+  const service = onServices ? selectedService(pathname.split("/")[2]) : "";
   const socials = [
     { href: contact.youtube, label: "YouTube", Icon: Youtube },
     { href: contact.linkedin, label: "LinkedIn", Icon: Linkedin },
@@ -18,11 +22,11 @@ export function SiteFooter() {
     { href: `tel:${contact.phones[0]!.replace(/\s/g, "")}`, label: "Téléphone", Icon: Phone },
   ];
   return (
-    <footer className="bg-ink text-ink-foreground">
+    <footer className={`bg-ink text-ink-foreground ${onServices ? "pb-20 md:pb-0" : ""}`}>
       <div className="container-apb">
         <div className="flex flex-col items-start justify-between gap-6 border-b border-ink-line py-12 md:flex-row md:items-center">
           <p className="font-display text-3xl font-bold md:text-4xl">Sublimez votre produit</p>
-          <Link to="/reservation-rendez-vous" className="btn-primary">Prenez rendez-vous</Link>
+          <Link to="/reservation-rendez-vous" search={service ? { service } : {}} className="btn-primary">Prenez rendez-vous</Link>
         </div>
         <div className="grid gap-10 py-12 md:grid-cols-3">
           <div>
@@ -53,7 +57,7 @@ export function SiteFooter() {
         <p className="border-t border-ink-line py-6 text-xs text-ink-muted">© 2026 Algerian Pack and Bag. Tous droits réservés.</p>
       </div>
       <a href={contact.whatsapp} target="_blank" rel="noreferrer" aria-label="Écrivez-nous sur WhatsApp"
-        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-primary-foreground shadow-soft transition-transform hover:scale-105">
+        className={`fixed bottom-5 right-5 z-40 h-14 w-14 place-items-center rounded-full bg-whatsapp text-primary-foreground shadow-soft transition-transform hover:scale-105 ${onServices ? "hidden md:grid" : "grid"}`}>
         <MessageCircle className="h-6 w-6" />
       </a>
     </footer>

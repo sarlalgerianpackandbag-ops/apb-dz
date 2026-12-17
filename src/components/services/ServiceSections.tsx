@@ -37,9 +37,9 @@ export function ServiceHero({ crumbs, title, sub, service, primaryLabel }: { cru
         <h1 className="mt-3 max-w-4xl text-3xl font-bold leading-tight md:text-5xl">{title}</h1>
         <p className="mt-5 max-w-2xl text-lg text-ink-muted">{sub}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          {primaryLabel === "Prendre rendez-vous" ? (
+          {primaryLabel === "Prendre rendez-vous" || primaryLabel === "Parler à un expert" ? (
             <>
-              <AppointmentLink {...(service ? { service } : {})} className="btn-primary min-h-11" />
+              <AppointmentLink {...(service ? { service } : {})} label={primaryLabel} className="btn-primary min-h-11" />
               <QuoteLink {...(service ? { service } : {})} className="btn-outline min-h-11 text-ink-foreground" />
             </>
           ) : (
@@ -93,13 +93,11 @@ export function ServiceProcess({ title = "Notre processus", steps, dark = true }
         <SectionTitle eyebrow="Étapes" title={title} />
         <ol className={`mt-10 grid gap-6 sm:grid-cols-2 ${steps.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
           {steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 80} className="relative">
-              <li className="list-none">
+            <li key={s.title} className="list-none"><Reveal delay={i * 80} className="relative">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-primary font-display text-lg font-bold text-primary-foreground">{i + 1}</span>
                 <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
                 <p className={`mt-2 leading-relaxed ${dark ? "text-ink-muted" : "text-muted-foreground"}`}>{s.text}</p>
-              </li>
-            </Reveal>
+            </Reveal></li>
           ))}
         </ol>
       </div>
@@ -173,7 +171,7 @@ export function ServiceCTA({ title, service }: { title: string; service?: string
   const s = service ? { service } : {};
   return (
     <section className="container-apb py-16 md:py-20">
-      <div className="rounded-2xl bg-ink p-8 text-ink-foreground md:p-12">
+      <div className="rounded-xl bg-ink p-6 text-ink-foreground sm:p-8 md:p-12">
         <h2 className="max-w-2xl text-2xl font-bold md:text-3xl">{title}</h2>
         <div className="mt-8 flex flex-wrap gap-3">
           <QuoteLink {...s} className="btn-primary min-h-11" />
@@ -218,7 +216,7 @@ export function StickyContactBar({ service }: { service?: string }) {
   const tag = { service: service ?? "hub" };
   const cls = "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium";
   return (
-    <nav aria-label="Contact rapide" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-ink-line bg-ink text-ink-foreground md:hidden">
+    <nav aria-label="Contact rapide" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-ink-line bg-ink pb-[env(safe-area-inset-bottom)] text-ink-foreground md:hidden">
       <a href={phoneHref} className={cls} onClick={() => trackEvent("phone_click", tag)}><Phone className="h-5 w-5" aria-hidden />Appeler</a>
       <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className={cls} onClick={() => trackEvent("whatsapp_click", tag)}><MessageCircle className="h-5 w-5" aria-hidden />WhatsApp</a>
       <Link to="/demande-de-devis" search={service ? { service } : {}} className={`${cls} bg-primary text-primary-foreground`} onClick={() => trackEvent("quote_click", tag)}><FileText className="h-5 w-5" aria-hidden />Devis</Link>

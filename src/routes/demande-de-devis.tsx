@@ -4,8 +4,11 @@ import { PageBanner } from "@/components/PageBanner";
 import { Field, Honeypot, inputCls, SubmitRow, Success, useForm } from "@/components/FormKit";
 import { quoteSchema, submitQuote } from "@/lib/forms.functions";
 import { pageHead } from "@/lib/seo";
+import { ServiceField } from "@/components/services/ServiceField";
+import { serviceSearch, serviceRequestData } from "@/lib/service-request";
 
 export const Route = createFileRoute("/demande-de-devis")({
+  validateSearch: serviceSearch,
   head: () => pageHead("/demande-de-devis", "Demande de devis gratuit — Sacs PP, BOPP, toiles | APB", "Demandez votre devis gratuit pour des sacs tissés en polypropylène, laminés, BOPP ou des toiles tissées : type, capacité, quantité et impression."),
   component: QuotePage,
 });
@@ -14,8 +17,9 @@ const types = ["PP", "PP laminé", "BOPP", "Toile tissée"];
 const caps = ["5 kg", "10 kg", "25 kg", "50 kg", "100 kg", "Autre"];
 
 function QuotePage() {
+  const { service } = Route.useSearch();
   const send = useServerFn(submitQuote);
-  const f = useForm(quoteSchema, (fd) => send({ data: Object.fromEntries(fd) }));
+  const f = useForm(quoteSchema, (fd) => send({ data: serviceRequestData(fd, "message") }));
   return (
     <>
       <PageBanner eyebrow="Devis" title="Demandez votre devis gratuit" />
@@ -26,6 +30,7 @@ function QuotePage() {
           ) : (
             <form onSubmit={f.onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
               <Honeypot />
+              <ServiceField slug={service} />
               <Field name="societe" label="Société" required error={f.errors.societe}><input {...f.a("societe")} autoComplete="organization" className={inputCls} /></Field>
               <Field name="nom" label="Nom" required error={f.errors.nom}><input {...f.a("nom")} autoComplete="name" className={inputCls} /></Field>
               <Field name="email" label="Email" required error={f.errors.email}><input {...f.a("email")} type="email" autoComplete="email" className={inputCls} /></Field>

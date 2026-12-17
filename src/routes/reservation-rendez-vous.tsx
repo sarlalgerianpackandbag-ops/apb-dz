@@ -4,16 +4,20 @@ import { PageBanner } from "@/components/PageBanner";
 import { Field, Honeypot, inputCls, SubmitRow, Success, useForm } from "@/components/FormKit";
 import { appointmentSchema, submitAppointment } from "@/lib/forms.functions";
 import { pageHead } from "@/lib/seo";
+import { ServiceField } from "@/components/services/ServiceField";
+import { serviceSearch, serviceRequestData } from "@/lib/service-request";
 
 export const Route = createFileRoute("/reservation-rendez-vous")({
+  validateSearch: serviceSearch,
   head: () => pageHead("/reservation-rendez-vous", "Prenez rendez-vous avec nos experts emballage | APB", "Réservez un rendez-vous avec l'équipe Algerian Pack and Bag : choisissez la date et l'heure souhaitées et présentez votre projet d'emballage."),
   component: AppointmentPage,
 });
 
 function AppointmentPage() {
+  const { service } = Route.useSearch();
   const send = useServerFn(submitAppointment);
   const f = useForm(appointmentSchema, (fd) => {
-    const d = Object.fromEntries(fd) as Record<string, string>;
+    const d = serviceRequestData(fd, "sujet");
     if (d["date_souhaitee"]) d["date_souhaitee"] = new Date(d["date_souhaitee"]).toISOString();
     return send({ data: d });
   });
@@ -27,6 +31,7 @@ function AppointmentPage() {
           ) : (
             <form onSubmit={f.onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
               <Honeypot />
+              <ServiceField slug={service} />
               <Field name="nom" label="Nom" required error={f.errors.nom}><input {...f.a("nom")} autoComplete="name" className={inputCls} /></Field>
               <Field name="societe" label="Société" error={f.errors.societe}><input {...f.a("societe")} autoComplete="organization" className={inputCls} /></Field>
               <Field name="email" label="Email" required error={f.errors.email}><input {...f.a("email")} type="email" autoComplete="email" className={inputCls} /></Field>
