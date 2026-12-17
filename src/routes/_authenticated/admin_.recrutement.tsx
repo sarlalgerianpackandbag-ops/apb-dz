@@ -77,7 +77,7 @@ function AdminCareersPage() {
       {actionError && <p role="alert" className="mt-5 rounded-xl bg-destructive/10 p-4 text-sm text-destructive">{actionError instanceof Error ? actionError.message : "L'action a échoué"}</p>}
       {tab === "offres" && <>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><p className="text-muted-foreground">Créez, publiez et gérez vos offres d'emploi.</p><button className="btn-primary" onClick={() => setEditing("new")}><Plus className="h-4 w-4" />Créer une offre</button></div>
-        {editing && <OfferForm offer={editing === "new" ? undefined : editing} onClose={() => setEditing(null)} />}
+        {editing && <OfferForm {...(editing === "new" ? {} : { offer: editing })} onClose={() => setEditing(null)} />}
         {offers.isLoading && <p className="mt-8 text-muted-foreground">Chargement des offres…</p>}
         {offers.isError && <p role="alert" className="mt-8 text-destructive">Impossible de charger les offres.</p>}
         <div className="mt-6 space-y-4">{allOffers.map((o) => <article key={o.id} className="rounded-xl bg-card p-5 shadow-soft">

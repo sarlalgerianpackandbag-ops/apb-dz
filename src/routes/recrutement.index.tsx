@@ -13,7 +13,7 @@ import { pageHead } from "@/lib/seo";
 
 const offersQuery = queryOptions({ queryKey: ["published-job-offers"], queryFn: () => listPublishedOffers() });
 
-type CareerSearch = { q?: string; departement?: string; lieu?: string; contrat?: string };
+type CareerSearch = { q?: string | undefined; departement?: string | undefined; lieu?: string | undefined; contrat?: string | undefined };
 
 export const Route = createFileRoute("/recrutement/")({
   validateSearch: (search: Record<string, unknown>): CareerSearch => ({
